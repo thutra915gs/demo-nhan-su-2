@@ -180,4 +180,605 @@
     .part3-title { font-size: 1.02rem; font-weight: 800; color: #9a3412; display: flex; align-items: center; gap: 8px; }
     .part3-sub { font-size: 0.84rem; color: #7c2d12; margin-top: 2px; }
     .part3-row { background: #ffffff; border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: 96px 1fr 62px 70px 70px 70px 190px; gap: 12px; align-items: center; }
-    @media (max-width: 980px) { .part3-row { grid
+    @media (max-width: 980px) { .part3-row { grid-template-columns: 1fr; } }
+    .part3-evidence-box { background: #f8fafc; border-left: 3px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; color: #334155; margin-top: 6px; }
+    .part3-max { font-size: 1.02rem; font-weight: 800; color: #9a3412; text-align: center; }
+
+    .rank-rules-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--green-main); border-radius: 10px; padding: 14px 16px; font-size: 0.86rem; color: #1e293b; margin-bottom: 16px; }
+    .rank-rules-box ul { padding-left: 20px; margin: 6px 0; }
+
+    .comment-box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .comment-panel { background: #f8fafc; border: 1px solid var(--gray-200); border-radius: 10px; padding: 14px; }
+    .comment-panel label { display: block; font-weight: 700; font-size: 0.86rem; color: var(--green-dark); margin-bottom: 8px; }
+    .comment-panel textarea { width: 100%; min-height: 80px; padding: 10px; border-radius: 8px; border: 1px solid var(--gray-300); font-size: 0.85rem; resize: vertical; outline: none; }
+    .comment-panel textarea[readonly] { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+
+    .signature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; text-align: center; }
+    .sig-role { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; color: var(--green-dark); }
+    .sig-sub { font-size: 0.78rem; color: #64748b; font-style: italic; margin-bottom: 40px; }
+    .sig-name { font-weight: 700; font-size: 0.9rem; color: var(--gray-800); }
+    .sig-input-name { border: 1px dashed var(--orange-main); background: #fff7ed; border-radius: 6px; padding: 6px 10px; font-size: 0.9rem; text-align: center; font-weight: 700; color: #9a3412; width: 85%; margin: 0 auto; }
+
+    footer.site-footer { background-color: var(--green-dark); color: var(--orange-light); font-size: 0.88rem; padding: 28px 16px; margin-top: 40px; border-top: 3px solid var(--orange-main); }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .footer-left { flex: 1; min-width: 300px; }
+    .footer-heading { font-size: 0.95rem; font-weight: 800; color: var(--orange-bright); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .footer-author { font-size: 0.95rem; color: #ffffff; margin-bottom: 4px; }
+    .footer-school { color: var(--orange-light); font-size: 0.85rem; margin-bottom: 5px; }
+    .footer-right-box { border: 1px solid var(--orange-main); background: rgba(0, 0, 0, 0.2); border-radius: 10px; padding: 14px 20px; min-width: 320px; }
+    .contact-heading { font-size: 0.9rem; font-weight: 800; color: var(--orange-bright); text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .contact-item { font-size: 0.85rem; color: var(--orange-light); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .contact-item strong.phone-val { color: var(--orange-bright); font-size: 0.95rem; font-weight: 800; }
+    .contact-item a { color: #ffffff; text-decoration: none; }
+    .contact-desc { font-size: 0.8rem; color: var(--orange-light); opacity: 0.85; margin-top: 6px; }
+
+    .custom-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 16px; }
+    .custom-modal-box { background: white; border-radius: 12px; max-width: 560px; width: 100%; padding: 22px 24px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25); border-top: 5px solid var(--orange-main); max-height: 90vh; overflow-y: auto; }
+    .custom-modal-box.wide-modal { max-width: 960px; }
+    .custom-modal-header { font-size: 1.12rem; font-weight: 800; color: var(--green-dark); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .custom-modal-header i { color: var(--orange-main); }
+    .custom-modal-body { font-size: 0.92rem; color: #334155; line-height: 1.6; margin-bottom: 20px; }
+    .custom-modal-footer { text-align: right; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .user-pill-header { display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(254, 215, 170, 0.4); padding: 5px 12px; border-radius: 9999px; color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+    .role-tag-header { background: var(--orange-main); color: white; padding: 2px 8px; border-radius: 9999px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .btn-logout-header { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(239, 68, 68, 0.55); color: #fee2e2; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .btn-logout-header:hover { background: #ef4444; color: white; border-color: #ef4444; }
+
+    #portalLoginOverlay { position: fixed; inset: 0; z-index: 999999; background: radial-gradient(circle at 50% 20%, #065f46 0%, #064e3b 45%, #022c22 100%); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; transition: opacity 0.4s ease, visibility 0.4s ease; }
+    #portalLoginOverlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .portal-decor-glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; opacity: 0.35; }
+    .portal-glow-1 { width: 380px; height: 380px; background: var(--orange-main); top: -60px; right: 10%; }
+    .portal-glow-2 { width: 420px; height: 420px; background: #10b981; bottom: -80px; left: 8%; }
+    .portal-card { position: relative; max-width: 540px; width: 100%; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(16px); border-radius: 24px; padding: 32px 28px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); border-top: 5px solid var(--orange-main); z-index: 10; }
+    .portal-header { text-align: center; margin-bottom: 20px; }
+    .portal-logo-wrap { width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 50%; background: #ffffff; padding: 4px; box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35), 0 0 0 3px var(--orange-main); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .portal-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .portal-title-main { font-size: 1.24rem; font-weight: 800; color: var(--green-dark); text-transform: uppercase; line-height: 1.35; margin-bottom: 4px; }
+    .portal-title-main span { color: var(--orange-main); }
+    .portal-sub { font-size: 0.84rem; color: #64748b; font-weight: 600; }
+    .portal-form-group { margin-bottom: 14px; }
+    .portal-form-group label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--gray-700); margin-bottom: 6px; }
+    .portal-input-wrap { position: relative; display: flex; align-items: center; }
+    .portal-input-icon { position: absolute; left: 14px; color: #94a3b8; font-size: 0.95rem; pointer-events: none; }
+    .portal-control { width: 100%; padding: 11px 14px 11px 40px; border-radius: 12px; border: 1.5px solid var(--gray-300); font-size: 0.9rem; font-weight: 600; color: var(--gray-800); background: #f8fafc; outline: none; }
+    .portal-control:focus { background: #ffffff; border-color: var(--orange-main); box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.15); }
+    .portal-toggle-pwd { position: absolute; right: 14px; color: #94a3b8; cursor: pointer; font-size: 1rem; padding: 4px; }
+    .portal-auth-roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .portal-auth-btn { padding: 10px 6px; border: 1.5px solid var(--gray-200); border-radius: 10px; background: #f8fafc; font-size: 0.78rem; font-weight: 700; color: var(--gray-700); text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: all 0.2s; }
+    .portal-auth-btn i { font-size: 1.1rem; color: var(--green-main); }
+    .portal-auth-btn.active { border-color: var(--orange-main); background: #fff7ed; color: var(--orange-main); box-shadow: 0 2px 6px rgba(234, 88, 12, 0.15); }
+    .portal-auth-btn.active i { color: var(--orange-main); }
+    .portal-btn-login { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--orange-main) 0%, var(--orange-bright) 100%); color: white; font-size: 0.96rem; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35); text-transform: uppercase; }
+    .portal-error-msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 0.84rem; font-weight: 700; display: none; align-items: center; gap: 8px; }
+    .portal-footer-info { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--gray-200); text-align: center; font-size: 0.78rem; color: #64748b; }
+
+    .minutes-paper { background: white; padding: 28px; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; font-size: 0.92rem; line-height: 1.6; }
+    .minutes-paper table { border: 1px solid #334155; margin: 12px 0; }
+    .minutes-paper th, .minutes-paper td { border: 1px solid #334155; padding: 6px 8px; font-size: 0.84rem; }
+
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      header, .main-nav-bar, .tn-stepper, .header-actions, .object-selector, .subrole-box, footer.site-footer, .flow-badge-banner, .btn-attach-file, .no-print { display: none !important; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; margin-bottom: 10px; }
+      .metrics-grid { display: flex; justify-content: space-between; margin-bottom: 12px; }
+      .metric-card { border: 1px solid #ccc; box-shadow: none; padding: 8px; }
+      table { border: 1px solid black; font-size: 8.5pt; }
+      th, td { border: 1px solid black; padding: 4px 5px; color: black; }
+      .print-header-admin { display: block !important; margin-bottom: 16px; }
+      .input-score, .input-text-sm { border: none !important; background: transparent !important; font-weight: bold; text-align: center; }
+      .signature-grid { margin-top: 30px; page-break-inside: avoid; }
+      .sig-sub { margin-bottom: 70px; }
+      .sig-input-name { border: none !important; background: transparent !important; color: black !important; }
+      .file-tag-remove { display: none !important; }
+    }
+    .print-header-admin { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP PORTAL -->
+  <div id="portalLoginOverlay">
+    <div class="portal-decor-glow portal-glow-1"></div>
+    <div class="portal-decor-glow portal-glow-2"></div>
+
+    <div class="portal-card">
+      <div class="portal-header">
+        <div class="portal-logo-wrap">
+          <img src="LOGO.jpg" alt="Logo Trường 915 Gia Sàng" onerror="this.onerror=null; this.src=EMBEDDED_SCHOOL_LOGO;" />
+        </div>
+        <h2 class="portal-title-main">HỆ THỐNG ĐÁNH GIÁ KPI THEO VTVL<br><span>TRƯỜNG TIỂU HỌC VÀ THCS 915 GIA SÀNG</span></h2>
+        <p class="portal-sub">Chuẩn hóa theo Đề án VTVL (Biểu A1, A2, C1) | Năm học 2026 - 2027</p>
+      </div>
+
+      <div class="portal-form-group">
+        <label><i class="fa-solid fa-user-shield" style="color: var(--orange-main); margin-right: 4px;"></i> 1. Chọn Vai trò quyền hạn đăng nhập:</label>
+        <div class="portal-auth-roles">
+          <div class="portal-auth-btn active" id="authrole-vc" onclick="selectPortalAuthRole('vc')"><i class="fa-solid fa-user"></i><span>Viên chức</span></div>
+          <div class="portal-auth-btn" id="authrole-tt" onclick="selectPortalAuthRole('tt')"><i class="fa-solid fa-user-check"></i><span>Tổ trưởng</span></div>
+          <div class="portal-auth-btn" id="authrole-tk" onclick="selectPortalAuthRole('tk')"><i class="fa-solid fa-file-signature"></i><span>Thư ký</span></div>
+          <div class="portal-auth-btn" id="authrole-bgh" onclick="selectPortalAuthRole('bgh')"><i class="fa-solid fa-crown"></i><span>BGH</span></div>
+        </div>
+      </div>
+
+      <div class="portal-form-group">
+        <label><i class="fa-solid fa-user-check" style="color: var(--orange-main); margin-right: 4px;"></i> 2. Chọn Cán bộ / Giáo viên / Nhân viên:</label>
+        <div class="portal-input-wrap">
+          <i class="fa-solid fa-chalkboard-user portal-input-icon"></i>
+          <select id="portalUserSelect" class="portal-control" onchange="syncPortalUserToApp(this.value)"></select>
+        </div>
+      </div>
+
+      <div class="portal-form-group">
+        <label><i class="fa-solid fa-lock" style="color: var(--orange-main); margin-right: 4px;"></i> 3. Mật khẩu truy cập nội bộ:</label>
+        <div class="portal-input-wrap">
+          <i class="fa-solid fa-key portal-input-icon"></i>
+          <input type="password" id="portalPasswordInput" class="portal-control" placeholder="Nhập mật khẩu trường cấp..." onkeydown="if(event.key==='Enter') submitPortalLogin()" />
+          <i class="fa-solid fa-eye portal-toggle-pwd" id="portalPwdToggle" onclick="togglePortalPwdVisibility()" title="Ẩn/Hiện mật khẩu"></i>
+        </div>
+      </div>
+
+      <button type="button" class="portal-btn-login" onclick="submitPortalLogin()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> ĐĂNG NHẬP HỆ THỐNG
+      </button>
+
+      <div id="portalErrorBox" class="portal-error-msg">
+        <i class="fa-solid fa-circle-exclamation"></i> <span id="portalErrorText">Mật khẩu không đúng!</span>
+      </div>
+
+      <div class="portal-footer-info">
+        Bản quyền sản phẩm: <strong style="color: var(--green-dark);">BÙI THỊ THANH HOÀN - NGUYỄN THỊ THU TRÀ</strong><br>
+        Hỗ trợ kỹ thuật nội bộ: <strong style="color: var(--orange-main);">0971.785.999</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <img id="schoolLogoImg" src="LOGO.jpg" alt="Logo Trường 915 Gia Sàng" onerror="this.onerror=null; this.src=EMBEDDED_SCHOOL_LOGO;" />
+        </div>
+        <div class="brand-text">
+          <span>UBND PHƯỜNG GIA SÀNG • HỆ THỐNG KPI TỈNH THÁI NGUYÊN</span>
+          <h1>ĐÁNH GIÁ, XẾP LOẠI <span>KPI THEO VỊ TRÍ VIỆC LÀM</span></h1>
+          <p>Trường Tiểu học và THCS 915 Gia Sàng | Quy mô 64 lớp - 2.200 HS | Năm học 2026 - 2027</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="cloudStatusBadge" class="user-pill-header no-print" style="background: rgba(234,88,12,0.3); border-color: #fdba74;">
+          <i class="fa-solid fa-cloud"></i> <span id="cloudStatusText">Chưa gắn link Sheets</span>
+        </span>
+        <div class="user-pill-header no-print">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="headerCurrentUserDisplay">Nguyễn Thị Thu Trà</span>
+          <span class="role-tag-header" id="headerAuthRoleBadge">Viên chức</span>
+        </div>
+        <button id="btnShareLead" class="btn btn-orange-primary" onclick="handleShareButtonAction()">
+          <i class="fa-solid fa-paper-plane"></i> <span id="btnShareLeadText">Gửi kết quả lên hệ thống</span>
+        </button>
+        <button class="btn btn-orange-outline" onclick="printEvaluationForm()" title="In phiếu đánh giá A4">
+          <i class="fa-solid fa-print"></i> In A4
+        </button>
+        <button class="btn-logout-header no-print" onclick="logoutPortal()">
+          <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <nav class="main-nav-bar no-print">
+    <div class="main-nav-inner">
+      <button class="nav-module-btn active" id="nav-eval" onclick="switchMainModule('eval')">
+        <i class="fa-solid fa-clipboard-check"></i> 1. Tạo & Chấm điểm Phiếu KPI (VTVL)
+      </button>
+      <button class="nav-module-btn" id="nav-vtvl" onclick="switchMainModule('vtvl')">
+        <i class="fa-solid fa-sitemap"></i> 2. Danh mục 14 VTVL & Định mức Giờ (Biểu C1)
+      </button>
+      <button class="nav-module-btn" id="nav-config" onclick="switchMainModule('config')">
+        <i class="fa-solid fa-sliders"></i> 3. Cấu hình Tiêu chí & Trọng số KPI
+      </button>
+      <button class="nav-module-btn" id="nav-report" onclick="switchMainModule('report')">
+        <i class="fa-solid fa-chart-pie"></i> 4. Báo cáo & Theo dõi Nhân sự (<span id="navMissingCountBadge">126</span> chưa nhập)
+      </button>
+      <button class="nav-module-btn" id="nav-cloud" onclick="switchMainModule('cloud')">
+        <i class="fa-solid fa-cloud-arrow-up"></i> 5. Kết nối Google Sheets
+      </button>
+    </div>
+  </nav>
+
+  <main id="mainAppContent">
+    <div id="flowBanner" class="flow-badge-banner no-print" style="display: none;">
+      <div class="flow-badge-title" id="flowBannerText"></div>
+      <button class="btn btn-orange-outline" style="background: white; color: var(--orange-main);" onclick="clearWorkflowMode()">
+        <i class="fa-solid fa-arrow-left"></i> Về chế độ mặc định
+      </button>
+    </div>
+
+    <!-- PHÂN HỆ 1 -->
+    <div id="module-eval">
+      <div class="tn-stepper no-print" id="tnStepperBar">
+        <div class="tn-step active" id="step-ind-1">
+          <div class="tn-step-num">1</div>
+          <div class="tn-step-info"><strong>Cá nhân tự chấm & kê khai sản phẩm</strong><span>Đối chiếu khối lượng công việc (Biểu A2) & minh chứng</span></div>
+        </div>
+        <div class="tn-step" id="step-ind-2">
+          <div class="tn-step-num">2</div>
+          <div class="tn-step-info"><strong>Tổ trưởng chuyên môn thẩm định</strong><span>Kiểm tra sản phẩm đầu ra & cho điểm thẩm định</span></div>
+        </div>
+        <div class="tn-step" id="step-ind-3">
+          <div class="tn-step-num">3</div>
+          <div class="tn-step-info"><strong>Ban Giám hiệu phê duyệt & Xếp loại</strong><span>Chốt điểm chính thức & đồng bộ báo cáo đơn vị</span></div>
+        </div>
+      </div>
+
+      <div class="print-header-admin">
+        <table style="width: 100%; border: none; margin-bottom: 16px;">
+          <tr style="border: none;">
+            <td style="width: 45%; border: none; text-align: center; vertical-align: top;">
+              <strong>UBND PHƯỜNG GIA SÀNG</strong><br>
+              <strong>TRƯỜNG TIỂU HỌC VÀ THCS 915 GIA SÀNG</strong><br>
+              <span style="font-size: 0.85em;">Số: 55/QĐ-TH&THCS915</span>
+            </td>
+            <td style="width: 55%; border: none; text-align: center; vertical-align: top;">
+              <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br>
+              <strong>Độc lập - Tự do - Hạnh phúc</strong>
+              <p id="printCurrentDate" style="font-style: italic; font-size: 0.85em; margin-top: 3px;"></p>
+            </td>
+          </tr>
+        </table>
+        <div style="text-align: center; margin-bottom: 12px;">
+          <h2 style="font-size: 13pt; font-weight: bold; text-transform: uppercase;">PHIẾU ĐÁNH GIÁ, XẾP LOẠI MỨC ĐỘ HOÀN THÀNH NHIỆM VỤ THEO VỊ TRÍ VIỆC LÀM (KPI)</h2>
+          <p style="font-style: italic; font-size: 9.5pt;">(Áp dụng theo Đề án Vị trí việc làm - Trường Tiểu học và THCS 915 Gia Sàng)</p>
+        </div>
+      </div>
+
+      <div class="object-selector no-print">
+        <div class="object-pill active" id="tab-chuyenmon" onclick="switchGroupCategory('chuyenmon')"><i class="fa-solid fa-chalkboard-user"></i> 1. Nhóm Chuyên môn Nghiệp vụ (3 VTVL)</div>
+        <div class="object-pill" id="tab-hotro" onclick="switchGroupCategory('hotro')"><i class="fa-solid fa-user-tie"></i> 2. Nhóm Hỗ trợ, Phục vụ (10 VTVL)</div>
+        <div class="object-pill" id="tab-lanhdao" onclick="switchGroupCategory('lanhdao')"><i class="fa-solid fa-user-gear"></i> 3. Nhóm Lãnh đạo, Quản lý (2 VTVL)</div>
+      </div>
+
+      <div class="subrole-box no-print" id="vtvlSelectorContainer">
+        <label style="font-weight: 800; color: var(--green-dark); white-space: nowrap;"><i class="fa-solid fa-briefcase" style="color: var(--orange-main);"></i> Vị trí việc làm (Biểu C1):</label>
+        <select id="vtvlPositionSelect" class="form-control" style="flex: 1; min-width: 280px; font-weight: 700; border-color: var(--green-main);" onchange="switchSpecificVTVL(this.value)"></select>
+        <div id="vtvlMetaDisplay" class="vtvl-meta-pill"><i class="fa-solid fa-barcode"></i> Mã VTVL: CSGD.CMNV.01.GS | Định mức: 1.904 giờ/năm</div>
+      </div>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left">
+            <i class="fa-solid fa-id-card-clip"></i> Thông Tin Viên Chức / Người Lao Động
+            <span id="recordWorkflowBadge" class="rank-badge rank-c" style="margin-left: 8px;">Chưa nộp kỳ này</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-orange-outline" style="background:white; color:var(--green-dark); border-color:var(--green-main);" onclick="syncFromGoogleSheets(true)">
+              <i class="fa-solid fa-rotate"></i> Tải dữ liệu mới nhất từ Sheets
+            </button>
+            <button class="btn btn-green-primary" onclick="submitKpiToCloud()">
+              <i class="fa-solid fa-cloud-arrow-up"></i> <span id="btnMainSubmitText">Gửi kết quả lên Google Sheets</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewQueueBanner" class="no-print" style="display:none; background:#ecfdf5; border:1.5px solid #059669; border-radius:10px; padding:12px 16px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="font-size:0.86rem; color:#064e3b; font-weight:700;">
+              <i class="fa-solid fa-inbox" style="color:var(--orange-main); margin-right:6px;"></i>
+              <span id="reviewQueueTitle">Danh sách hồ sơ trên Google Sheets cần thẩm định / phê duyệt:</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:1; min-width:280px; justify-content:flex-end;">
+              <select id="reviewQueueSelect" class="form-control" style="max-width:420px; font-weight:700; border-color:#059669;" onchange="loadRecordFromQueue(this.value)"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label>Họ và tên viên chức:</label>
+            <select id="empName" class="form-control" onchange="handleNameChange(this.value)"></select>
+          </div>
+          <div class="form-group">
+            <label>Vị trí việc làm / Chức danh đảm nhiệm:</label>
+            <input type="text" id="empPosition" class="form-control" value="Giáo viên Tiểu học (CSGD.CMNV.01.GS)" oninput="handlePositionInputChange(this.value)">
+          </div>
+          <div class="form-group">
+            <label>Tổ Chuyên môn / Bộ phận:</label>
+            <select id="empDepartment" class="form-control" onchange="handleDepartmentChange(this.value)">
+              <option value="Tổ 1, 2, 3">Tổ 1, 2, 3</option>
+              <option value="Tổ 4, 5" selected>Tổ 4, 5</option>
+              <option value="Tổ KHXH">Tổ KHXH</option>
+              <option value="Tổ KHTN">Tổ KHTN</option>
+              <option value="Tổ Ngoại ngữ - GDTC - NT">Tổ Ngoại ngữ - GDTC - NT</option>
+              <option value="Tổ Văn phòng">Tổ Văn phòng</option>
+              <option value="Ban Giám hiệu">Ban Giám hiệu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kỳ đánh giá:</label>
+            <input type="text" id="evalPeriod" class="form-control" value="Tháng 11/2026" onchange="autoSave()">
+          </div>
+        </div>
+      </section>
+
+      <!-- THẺ TỔNG HỢP ĐIỂM -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-title">Phần I (Tiêu chí chung)</div>
+          <div class="metric-value"><span id="val-col1">30.0</span> / <span id="max-col1">30</span></div>
+        </div>
+        <div class="metric-card blue-bar">
+          <div class="metric-title">Phần II (Nhiệm vụ VTVL)</div>
+          <div class="metric-value"><span id="val-col2">60.0</span> / <span id="max-col2">60.0</span></div>
+        </div>
+        <div class="metric-card orange-bar">
+          <div class="metric-title">Điểm Thưởng (Phần III)</div>
+          <div class="metric-value" style="color: var(--orange-main);">+<span id="val-bonus">0.0</span> <span>/ 10</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">TỔNG ĐIỂM & XẾP LOẠI</div>
+          <div class="metric-value"><span id="val-total" style="color: var(--green-dark);">90.0</span> <span>/ <span id="max-total-base">90</span>+10</span></div>
+          <div><span id="badge-rank" class="rank-badge rank-a">Mức 1 (Xuất sắc)</span></div>
+        </div>
+      </div>
+
+      <!-- BẢNG CHẤM ĐIỂM PHẦN I & II -->
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-list-check"></i> <span id="tableHeaderTitle">BẢNG TIÊU CHÍ CHẤM ĐIỂM KPI CHI TIẾT</span></div>
+          <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">* Viên chức nhập cột 1; Tổ trưởng mở cột 2; BGH mở cột 3</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 115px; text-align: center;">Mã NV / KPI</th>
+                <th style="min-width: 290px;">Nhiệm vụ, Công việc chi tiết & Sản phẩm đầu ra (Biểu A1-A2)</th>
+                <th style="width: 75px; text-align: center;">Điểm chuẩn</th>
+                <th style="width: 85px; text-align: center;" id="th-self">1. Tự chấm</th>
+                <th style="width: 85px; text-align: center;" id="th-lead">2. Tổ thẩm định</th>
+                <th style="width: 85px; text-align: center;" id="th-bgh">3. BGH duyệt</th>
+                <th style="min-width: 210px;">Minh chứng & Đính kèm tệp</th>
+              </tr>
+            </thead>
+            <tbody id="kpiTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PHẦN III (NĐ 233/2026/NĐ-CP) HIỂN THỊ CỐ ĐỊNH CHO MỌI VTVL -->
+      <section class="part3-card" id="part3Section">
+        <div class="part3-header">
+          <div>
+            <div class="part3-title"><i class="fa-solid fa-crown"></i> PHẦN III: ĐIỂM CỘNG XẾP LOẠI HOÀN THÀNH XUẤT SẮC (NĐ 233/2026/NĐ-CP) — <span id="part3RoleLabel">Giáo viên cấp Tiểu học</span> (NĐ 233/2026/NĐ-CP)</div>
+            <div class="part3-sub">Khung điểm: Phần I (30) + Phần II (60) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng cho tự nguyện/xung phong có xác nhận của nhà trường hoặc sáng kiến/giải pháp được BGH phê duyệt.</div>
+          </div>
+          <div class="badge-p3">Điểm cộng Phần III: <span id="bonusScoreText">0.0</span> / 10.0 đ</div>
+        </div>
+        <div id="part3ListContainer"></div>
+      </section>
+
+      <!-- QUY TẮC XẾP LOẠI KPI (THEO ẢNH 3) -->
+      <section class="rank-rules-box" id="rankRulesBox">
+        <div style="font-weight: 800; color: var(--green-dark); margin-bottom: 4px;"><i class="fa-solid fa-scale-balanced" style="color: var(--orange-main);"></i> QUY TẮC XẾP LOẠI KPI</div>
+        <div><strong>Nguyên tắc tính:</strong> Tổng = Phần I + Phần II (đã kẹp trần theo VTVL) + Phần III Điểm cộng (tối đa 10). <strong>Không</strong> cộng dồn Phần III vào Phần II.</div>
+        <ul>
+          <li><strong>Mức 1 (Hoàn thành xuất sắc nhiệm vụ):</strong> ≥ 90 điểm và không có tiêu chí &lt; 70% điểm chuẩn.</li>
+          <li><strong>Mức 2 (Hoàn thành tốt nhiệm vụ):</strong> 70 – 89.9 điểm (hoặc hạ bậc từ Mức 1 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 3 (Đạt yêu cầu):</strong> 50 – 69.9 điểm (hoặc hạ bậc từ Mức 2 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 4 (Cần cố gắng):</strong> &lt; 50 điểm.</li>
+        </ul>
+        <div><strong>Phân quyền cột (cả Phần I, II, III):</strong> Viên chức mở cột 1; Tổ trưởng mở cột 2; BGH mở cột 3.</div>
+      </section>
+
+      <!-- NHẬN XÉT & CHỮ KÝ -->
+      <section class="card">
+        <div class="comment-box-grid" id="commentBoxGrid">
+          <div class="comment-panel" id="leadCommentPanel">
+            <label><i class="fa-solid fa-comment-dots" style="color: var(--orange-main);"></i> Ý kiến nhận xét của Tổ trưởng chuyên môn:</label>
+            <textarea id="leadCommentInput" placeholder="Tổ trưởng chuyên môn ghi nhận xét, thẩm định ưu/khuyết điểm..." oninput="autoSave()"></textarea>
+          </div>
+          <div class="comment-panel" id="bghCommentPanel">
+            <label><i class="fa-solid fa-stamp" style="color: var(--green-main);"></i> Ý kiến phê duyệt của Ban Giám hiệu:</label>
+            <textarea id="bghCommentInput" placeholder="Ban Giám hiệu ghi ý kiến phê duyệt kết quả xếp loại..." oninput="autoSave()"></textarea>
+          </div>
+        </div>
+
+        <div class="signature-grid" id="signatureGrid">
+          <div>
+            <div class="sig-role">Người Tự Đánh Giá</div>
+            <div class="sig-sub">(Ký số / Ký và ghi rõ họ tên)</div>
+            <div class="sig-name" id="sigSelfName">Nguyễn Thị Thu Trà</div>
+          </div>
+          <div id="sigColLead">
+            <div class="sig-role">Tổ Trưởng Thẩm Định</div>
+            <div class="sig-sub">(Ký số / Ký nhận xét và đánh giá)</div>
+            <div><input type="text" id="leadApproverName" class="sig-input-name" placeholder="Nhập tên Tổ trưởng..." value="Nguyễn Thị Huyền" oninput="autoSave()"></div>
+          </div>
+          <div id="sigColBgh">
+            <div class="sig-role" id="sigBghRoleTitle">Phó Hiệu Trưởng Phê Duyệt</div>
+            <div class="sig-sub">(Ký số và đóng dấu điện tử)</div>
+            <div class="sig-name" id="sigBghApproverName">Bùi Thị Nhíp</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHÂN HỆ 2 -->
+    <div id="module-vtvl" style="display: none;">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-sitemap"></i> BẢNG TỔNG HỢP DANH MỤC VỊ TRÍ VIỆC LÀM & ĐỊNH BIÊN NHÂN LỰC (BIỂU C1)</div>
+          <span class="vtvl-meta-pill">Định mức chuẩn: 1.904 giờ/người/năm | Quy mô: 64 lớp - 2.200 HS</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">STT</th>
+                <th style="width: 145px;">Mã VTVL (C1)</th>
+                <th>Tên Vị Trí Việc Làm</th>
+                <th style="width: 150px;">Nhóm Chức Danh</th>
+                <th style="width: 110px; text-align: right;">Tổng Giờ/Năm</th>
+                <th style="width: 90px; text-align: center;">Nhu Cầu (C3)</th>
+                <th style="width: 90px; text-align: center;">Hiện Có (D1)</th>
+                <th>Ghi Chú Cơ Cấu</th>
+                <th style="width: 135px; text-align: center;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vtvlSummaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHÂN HỆ 3 -->
+    <div id="module-config" style="display: none;">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-sliders"></i> THIẾT LẬP DANH MỤC, TIÊU CHÍ & TỶ LỆ TRỌNG SỐ KPI THEO VTVL</div>
+          <div id="configPermissionBadge"></div>
+        </div>
+        <div class="subrole-box" style="background: #fff7ed; border-color: var(--orange-light);">
+          <label style="font-weight: 700; color: #9a3412;"><i class="fa-solid fa-briefcase"></i> Chọn Vị trí việc làm cần cấu hình:</label>
+          <select id="configRoleSelect" class="form-control" style="flex: 1; min-width: 260px; font-weight: 700;" onchange="renderConfigTable()"></select>
+          <button class="btn btn-green-primary" id="btnAddCriteria" onclick="addNewCriteria()"><i class="fa-solid fa-plus"></i> Thêm tiêu chí mới</button>
+          <button class="btn btn-danger-outline" id="btnResetCriteria" onclick="resetCriteriaToDefault()"><i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định</button>
+        </div>
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div style="font-size: 0.88rem; color: #475569;">Tổng trọng số / điểm chuẩn hiện tại: <strong id="configTotalWeight" style="font-size: 1.05rem; color: var(--green-dark);">90.0</strong> điểm</div>
+          <button class="btn btn-orange-primary" id="btnSaveCriteria" onclick="saveCriteriaConfig()"><i class="fa-solid fa-check"></i> Lưu cấu hình & Áp dụng ngay</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 140px;">Mã NV / KPI</th>
+                <th style="width: 170px;">Nhóm tiêu chuẩn</th>
+                <th style="min-width: 220px;">Tên nhiệm vụ / tiêu chí</th>
+                <th style="min-width: 260px;">Danh mục công việc & Sản phẩm đầu ra</th>
+                <th style="width: 100px; text-align: center;">Điểm chuẩn</th>
+                <th style="width: 65px; text-align: center;">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="configTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHÂN HỆ 4 -->
+    <div id="module-report" style="display: none;">
+      <div class="metrics-grid" id="reportMetricsGrid">
+        <div class="metric-card"><div class="metric-title">Tiến độ nộp KPI</div><div class="metric-value" id="stat-progress" style="color: var(--green-dark);">0 / 126</div><div class="metric-desc" id="stat-progress-desc">Chưa có nhân sự nộp</div></div>
+        <div class="metric-card"><div class="metric-title">Mức 1 (Xuất sắc)</div><div class="metric-value" id="stat-xs" style="color: #15803d;">0 <span>(0%)</span></div><div class="metric-desc">Điểm ≥ 90 & không tiêu chí &lt; 70%</div></div>
+        <div class="metric-card blue-bar"><div class="metric-title">Mức 2 (Tốt)</div><div class="metric-value" id="stat-tot" style="color: #1d4ed8;">0 <span>(0%)</span></div><div class="metric-desc">70 - 89.9đ (hoặc hạ bậc từ XS)</div></div>
+        <div class="metric-card orange-bar"><div class="metric-title">Mức 3 & Mức 4</div><div class="metric-value" id="stat-ht" style="color: #a16207;">0 <span>(0%)</span></div><div class="metric-desc" id="stat-kht-sub">Đạt yêu cầu: 0 | Cần cố gắng: 0</div></div>
+      </div>
+
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-table-list"></i> TỔNG HỢP KẾT QUẢ ĐÁNH GIÁ KPI 3 CẤP & THEO DÕI TIẾN ĐỘ</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-orange-outline" style="background:white; color:var(--green-dark); border-color:var(--green-main);" onclick="syncFromGoogleSheets(true).then(() => renderReportModule())"><i class="fa-solid fa-rotate"></i> Cập nhật từ Google Sheets</button>
+            <button class="btn btn-green-primary" onclick="exportReportToCSV()"><i class="fa-solid fa-file-excel"></i> Xuất Excel Kết quả KPI</button>
+            <button class="btn btn-orange-primary" onclick="openMinutesModal()"><i class="fa-solid fa-file-signature"></i> In Biên bản họp bình xét</button>
+            <button class="btn btn-danger-outline" onclick="promptDeleteAllDraftsInPeriod()"><i class="fa-solid fa-trash-can"></i> Xóa dữ liệu nháp kỳ này</button>
+          </div>
+        </div>
+        <div class="subrole-box" style="margin-bottom: 16px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:700; font-size:0.84rem;">Kỳ đánh giá:</label>
+            <input type="text" id="reportFilterPeriod" class="form-control" value="Tháng 11/2026" style="width:160px; font-weight:700;" oninput="renderReportModule()">
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:700; font-size:0.84rem;">Lọc Tổ chuyên môn:</label>
+            <select id="reportFilterDept" class="form-control" style="width:225px; font-weight:700;" onchange="renderReportModule()">
+              <option value="ALL">Tất cả các Tổ (Toàn trường)</option>
+              <option value="Tổ 1, 2, 3">Tổ 1, 2, 3</option>
+              <option value="Tổ 4, 5">Tổ 4, 5</option>
+              <option value="Tổ KHXH">Tổ KHXH</option>
+              <option value="Tổ KHTN">Tổ KHTN</option>
+              <option value="Tổ Ngoại ngữ - GDTC - NT">Tổ Ngoại ngữ - GDTC - NT</option>
+              <option value="Tổ Văn phòng">Tổ Văn phòng</option>
+              <option value="Ban Giám hiệu">Ban Giám hiệu</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px; margin-left:auto;">
+            <button class="btn btn-green-primary" id="btnSubReportSubmitted" onclick="switchReportSubTab('submitted')"><i class="fa-solid fa-check-circle"></i> Đã nhập đánh giá (<span id="cntSubmittedTab">0</span>)</button>
+            <button class="btn btn-danger-outline" id="btnSubReportMissing" onclick="switchReportSubTab('missing')"><i class="fa-solid fa-user-clock"></i> Nhân sự chưa nhập (<span id="cntMissingTab">126</span>)</button>
+          </div>
+        </div>
+        <div id="subtab-submitted">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 45px; text-align: center;">STT</th>
+                  <th>Họ và tên viên chức</th>
+                  <th>Vị trí việc làm</th>
+                  <th>Tổ chuyên môn</th>
+                  <th style="text-align: center;">Trạng thái 3 cấp</th>
+                  <th style="text-align: center;">1. Tự chấm</th>
+                  <th style="text-align: center;">2. Tổ trưởng</th>
+                  <th style="text-align: center;">3. BGH duyệt</th>
+                  <th style="text-align: center;">Xếp loại KPI</th>
+                  <th style="text-align: center;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="subtab-missing" style="display:none;">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">STT</th>
+                  <th>Họ và tên viên chức</th>
+                  <th>Tổ chuyên môn (ghi nhận gần nhất)</th>
+                  <th style="text-align: center;">Trạng thái</th>
+                  <th style="width: 160px; text-align: center;">Thao tác nhanh</th>
+                </tr>
+              </thead>
+              <tbody id="missingStaffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHÂN HỆ 5 -->
+    <div id="module-cloud" style="display: none;">
+      <section class="card" style="border-top: 4px solid var(--green-main);">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-cloud-arrow-up"></i> KẾT NỐI HỆ THỐNG KPI 3 CẤP VỚI GOOGLE SHEETS (trantt.915giasang.tn@gmail.com)</div>
+        </div>
+        <div style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:12px; padding:18px;">
+          <label style="display:block; font-weight:800; color:var(--green-dark); margin-bottom:8px;">Đường dẫn Google Apps Script Web App URL:</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="url" id="kpiGasUrlInput" class="form-control" style="flex:1; min-width:280px; font-weight:600;" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+            <button class="btn btn-green-primary" onclick="saveKpiGasUrl()"><i class="fa-solid fa-check-circle"></i> Lưu & Kiểm tra kết nối</button>
+          </div>
+          <p id="kpiGasStatusMsg" style="font-size:0.82rem; font-weight:700; margin-top:8px; color:#065f46;"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-heading"><i class="fa-solid fa-graduation-cap"></i> BẢN QUYỀN SẢN PHẨM THUỘC VỀ:</div>
+        <p class="footer-author">Tác giả:<br><strong style="display: inline-block; margin-top: 4px; font-size: 0.98rem; color: var(--orange-bright);">BÙI THỊ THANH HOÀN - NGUYỄN THỊ THU TRÀ</strong></p>
+        <p class="footer-school">Trường Tiểu học và THCS 915 Gia Sàng, Tỉnh Thái Nguyên</p>
+      </div>
+      <div class="footer-right-box">
+        <div class="contact-heading"><i class="fa-solid fa-address-book"></i> KÊNH HỖ TRỢ &amp; LIÊN HỆ:</div>
+        <p class="contact-item"><i class="fa-solid fa-phone"></i> Điện thoại: <strong class="phone-val"><a href="tel:0971785999">0971.785.999</a></strong></p>
+        <p class="contact-item"><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:trantt.915giasang.tn@gmail.com">trantt.915giasang.tn@gmail.com</a></p>
+        <p
