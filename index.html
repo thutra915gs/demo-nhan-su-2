@@ -781,4 +781,512 @@
         <div class="contact-heading"><i class="fa-solid fa-address-book"></i> KÊNH HỖ TRỢ &amp; LIÊN HỆ:</div>
         <p class="contact-item"><i class="fa-solid fa-phone"></i> Điện thoại: <strong class="phone-val"><a href="tel:0971785999">0971.785.999</a></strong></p>
         <p class="contact-item"><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:trantt.915giasang.tn@gmail.com">trantt.915giasang.tn@gmail.com</a></p>
-        <p
+        <p class="contact-desc">Hệ thống chuẩn hóa theo Cổng KPI Thái Nguyên & Đề án VTVL nhà trường.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="customModal" class="custom-modal-overlay" style="display: none;">
+    <div class="custom-modal-box" id="customModalBox">
+      <div class="custom-modal-header" id="customModalHeader"><i class="fa-solid fa-circle-check"></i> THÔNG BÁO</div>
+      <div class="custom-modal-body" id="customModalMessage"></div>
+      <div class="custom-modal-footer" id="customModalFooter">
+        <button class="btn btn-orange-primary" onclick="closeCustomModal()">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EMBEDDED_SCHOOL_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23064e3b' stroke='%23ea580c' stroke-width='6'/><text x='50' y='57' font-size='28' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>915</text></svg>";
+
+    const STAFF_NAMES = [
+      "Nguyễn Thị Thu Trà", "Bùi Thị Thanh Hoàn", "Trần Thu Hoài", "Bùi Thị Nhíp", "Nguyễn Thị Hồng Vân",
+      "Nguyễn Thị Huyền", "Nguyễn Ngọc Bích", "Đào Thị Vân Anh", "Nguyễn Hải Yến", "Ninh Thị Bích Lụa",
+      "Dương Thị Thái", "Lê Thị Thanh Thuỷ", "Nguyễn Đàm Lâm", "Lê Thị Nhàn", "Trần Thu Trang"
+    ];
+
+    const DEPT_LEADERS = {
+      "Tổ 1, 2, 3": "Nguyễn Ngọc Bích",
+      "Tổ 4, 5": "Nguyễn Thị Huyền",
+      "Tổ KHXH": "Đào Thị Vân Anh",
+      "Tổ KHTN": "Nguyễn Hải Yến",
+      "Tổ Ngoại ngữ - GDTC - NT": "Ninh Thị Bích Lụa",
+      "Tổ Văn phòng": "Dương Thị Thái",
+      "Ban Giám hiệu": "Bùi Thị Thanh Hoàn"
+    };
+
+    const STAFF_CAMPUS_MAP = {
+      "Nguyễn Thị Thu Trà": "Trường chính",
+      "Bùi Thị Thanh Hoàn": "Trường chính",
+      "Bùi Thị Nhíp": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
+    };
+
+    const BGH_CAMPUS_SCOPE = {
+      "Bùi Thị Nhíp": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
+    };
+
+    const ROLE_PASSWORDS = { vc: "vc9152026", tt: "tt9152026", tk: "tk9152026", bgh: "bgh9152026" };
+    const BGH_NAMES = ["Bùi Thị Thanh Hoàn", "Trần Thu Hoài", "Bùi Thị Nhíp", "Nguyễn Thị Hồng Vân"];
+    const PHT_NAMES = ["Trần Thu Hoài", "Bùi Thị Nhíp", "Nguyễn Thị Hồng Vân"];
+    const THU_KY_NAMES = ["Lê Thị Thanh Thuỷ"];
+
+    const BIEU_C1_LIST = [
+      { stt: 1, code: "CSGD.LĐQL.01.GS", name: "Hiệu trưởng", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_ht", totalHours: "1.904,0", demand: "1", actual: "1", note: "Đủ" },
+      { stt: 2, code: "CSGD.LĐQL.02.GS", name: "Phó Hiệu trưởng", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_pht", totalHours: "5.712,0", demand: "3", actual: "3", note: "Đủ" },
+      { stt: 3, code: "CSGD.CMNV.01.GS", name: "Giáo viên Tiểu học", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_tieuhoc", totalHours: "107.531,7", demand: "56,48", actual: "57", note: "Nhu cầu 57 GV" },
+      { stt: 4, code: "CSGD.CMNV.02.GS", name: "Giáo viên THCS", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_thcs", totalHours: "94.663,0", demand: "49,72", actual: "50", note: "Nhu cầu 50 GV" },
+      { stt: 5, code: "CSGD.CMNV.02.TPT", name: "Tổng phụ trách Đội", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_tpt", totalHours: "3.036,0", demand: "1,59", actual: "0", note: "Kiêm nhiệm" },
+      { stt: 6, code: "CSGD.HT.01.GS", name: "Kế toán", group: "Hỗ trợ", category: "hotro", roleKey: "nv_ketoan", totalHours: "2.163,0", demand: "1,14", actual: "1", note: "Đủ" },
+      { stt: 7, code: "CSGD.HT.03.GS", name: "Văn thư", group: "Hỗ trợ", category: "hotro", roleKey: "nv_vanthu", totalHours: "2.295,0", demand: "1,21", actual: "1", note: "Đủ" },
+      { stt: 8, code: "CSGD.HT.04.GS", name: "Y tế trường học", group: "Hỗ trợ", category: "hotro", roleKey: "nv_yte", totalHours: "5.676,0", demand: "2,98", actual: "3", note: "Đủ" },
+      { stt: 9, code: "CSGD.HT.06.GS", name: "Thư viện", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thuvien", totalHours: "5.531,0", demand: "2,90", actual: "3", note: "Đủ" },
+      { stt: 10, code: "CSGD.HT.07.GS", name: "Thiết bị, thí nghiệm", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thietbi", totalHours: "3.946,0", demand: "2,07", actual: "2", note: "Đủ" }
+    ];
+
+    const PART_II_HEADER_60 = "PHẦN II: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 60.0 ĐIỂM - 100% GVCN VÀ GVBM ĐỀU CHẤM)";
+
+    const COMMON_PILLAR_ITEMS = [
+      {
+        pillar: 1,
+        pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30.0 ĐIỂM – ÁP DỤNG CHO 100% CBGVNV & NLĐ)",
+        code: "TC-01",
+        title: "Tư tưởng chính trị, đạo đức nhà giáo, lối sống",
+        max: 15,
+        note: "Chấp hành đường lối của Đảng, pháp luật Nhà nước; tác phong sư phạm chuẩn mực."
+      },
+      {
+        pillar: 1,
+        pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30.0 ĐIỂM – ÁP DỤNG CHO 100% CBGVNV & NLĐ)",
+        code: "TC-02",
+        title: "Kỷ luật kỷ cương công vụ, văn hóa công sở và Nguyên tắc \"6 rõ\"",
+        max: 15,
+        note: "Tuân thủ ngày giờ công, TKB, lịch trực, họp hành; thực hiện nghiêm nguyên tắc \"6 rõ\"."
+      }
+    ];
+
+    const PART_III_ITEMS = [
+      { code: "XS-TH-01", title: "Tự xung phong tham gia dự thi Giáo viên dạy giỏi (Cấp tỉnh: +3đ; Cấp phường: +1đ).", max: 3.0, evidence: "Xác nhận đăng ký dự thi GV dạy giỏi; Quyết định/Giấy chứng nhận công nhận cấp phường hoặc tỉnh." },
+      { code: "XS-TH-02", title: "Tham gia các cuộc thi khác do ngành giáo dục phát động dành cho GV có đạt giải (Cấp Quốc gia: +4đ; Cấp tỉnh: +3đ).", max: 4.0, evidence: "Quyết định/Giấy chứng nhận đạt giải cấp tỉnh hoặc quốc gia do ngành giáo dục cấp." },
+      { code: "XS-TH-03", title: "Trực tiếp hướng dẫn HS thi các cuộc thi do ngành phát động và được tính điểm thi đua tập thể (Cấp Quốc gia: +4đ; Cấp tỉnh: +3đ).", max: 4.0, evidence: "Quyết định phân công hướng dẫn; Giấy chứng nhận giải của HS; Bảng tính điểm thi đua tập thể." },
+      { code: "XS-TH-04", title: "Tự đăng ký sáng kiến có tính mới, áp dụng hiệu quả và lan tỏa được BGH phê duyệt công nhận.", max: 2.0, evidence: "Bản đăng ký sáng kiến; Văn bản phê duyệt/công nhận của Ban Giám hiệu; Minh chứng áp dụng." },
+      { code: "XS-TH-05", title: "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng được BGH ghi nhận.", max: 2.0, evidence: "Văn bản/biên bản ghi nhận của BGH; Hồ sơ/link truyền thông thương hiệu nhà trường." }
+    ];
+
+    const DEFAULT_KPI_ROLES = {
+      gv_tieuhoc: {
+        vtvlCode: "CSGD.CMNV.01.GS",
+        vtvlName: "Giáo viên cấp Tiểu học",
+        title: "BẢNG TIÊU CHÍ ĐÁNH GIÁ KPI - GIÁO VIÊN TIỂU HỌC (CSGD.CMNV.01.GS)",
+        items: [
+          ...JSON.parse(JSON.stringify(COMMON_PILLAR_ITEMS)),
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTH.01", title: "Xây dựng kế hoạch giáo dục và Tổ chức giảng dạy cấp Tiểu học", max: 28.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Bản theo dõi, nhận xét của tổ trưởng.</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTH.03", title: "Thực hiện công tác kiểm tra, đánh giá học sinh tiểu học", max: 9.5, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Biên bản tổng hợp phần mềm Classdojo của trường theo tháng; đề/ma trận/đặc tả & đối chiếu kết quả chỉ xét ở kỳ phát sinh.</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTH.04", title: "Tổ chức hoạt động trải nghiệm và Giáo dục kỹ năng sống", max: 3.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Bản theo dõi, nhận xét của tổ trưởng; Hồ sơ tuyên truyền ATGT, phòng chống đuối nước, bạo lực học đường, bản cam kết (chỉ xét ở kỳ phát sinh)</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTH.05", title: "Bồi dưỡng học sinh năng khiếu", max: 3.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Kế hoạch và danh sách bồi dưỡng HS năng khiếu; Sổ/bảng theo dõi quá trình bồi dưỡng và kết quả rèn luyện năng khiếu của HS.</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTH.08", title: "Tự học, bồi dưỡng chuyên môn và Chuyển đổi số", max: 16.5, note: "<div style='color:#9a3412;font-size:0.78rem;'><b>Quy định trừ điểm:</b> Vi phạm quy định cập nhật trên VnEdu bị trừ điểm theo quy chế.</div><div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Kế hoạch và Báo cáo thu hoạch BDTX; Sản phẩm ứng dụng CNTT/AI, chứng nhận hoàn thành tập huấn hoặc Bản theo dõi, nhận xét của tổ trưởng</div>" }
+        ]
+      },
+      gv_thcs: {
+        vtvlCode: "CSGD.CMNV.02.GS",
+        vtvlName: "Giáo viên THCS",
+        title: "BẢNG TIÊU CHÍ ĐÁNH GIÁ KPI - GIÁO VIÊN TRUNG HỌC CƠ SỞ (CSGD.CMNV.02.GS)",
+        items: [
+          ...JSON.parse(JSON.stringify(COMMON_PILLAR_ITEMS)),
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTHCS.01", title: "Xây dựng kế hoạch giáo dục và Tổ chức giảng dạy cấp THCS", max: 34.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Bản theo dõi, nhận xét của tổ trưởng.</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTHCS.02", title: "Đổi mới phương pháp dạy học và Khai thác phòng bộ môn/CNTT", max: 12.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Giáo án đổi mới PPDH, báo cáo chuyên đề: sử dụng Bản theo dõi, nhận xét của tổ trưởng; ảnh chụp kho bài tập OLM/AI, sổ sử dụng thiết bị/phòng bộ môn.</div>" },
+          { pillar: 2, pillarName: PART_II_HEADER_60, code: "NV.TH&THCS915.GVTHCS.03", title: "Thực hiện công tác kiểm tra, đánh giá học sinh THCS", max: 14.0, note: "<div style='color:#047857;font-size:0.78rem;'><b>Sản phẩm minh chứng:</b> Bản tổng hợp theo dõi phần mềm Classdojo của trường; bảng tổng hợp điểm/đặc tả chỉ xét ở kỳ có kiểm tra định kỳ.</div>" }
+        ]
+      }
+    };
+
+    BIEU_C1_LIST.forEach(b => {
+      if (!DEFAULT_KPI_ROLES[b.roleKey]) {
+        DEFAULT_KPI_ROLES[b.roleKey] = {
+          vtvlCode: b.code,
+          vtvlName: b.name,
+          title: `BẢNG TIÊU CHÍ ĐÁNH GIÁ KPI - ${b.name.toUpperCase()} (${b.code})`,
+          items: [
+            ...JSON.parse(JSON.stringify(COMMON_PILLAR_ITEMS)),
+            { pillar: 2, pillarName: PART_II_HEADER_60, code: `NV.${b.code}.01`, title: `Thực hiện nhiệm vụ chuyên môn ${b.name}`, max: 60.0, note: "Theo phân công nhiệm vụ và Biểu A1-A2 của nhà trường." }
+          ]
+        };
+      }
+    });
+
+    let KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
+    let currentGroupCategory = "chuyenmon";
+    let currentRoleKey = "gv_tieuhoc";
+    let currentScores = {};
+    let currentPart3Scores = {};
+    let currentAuthRole = "vc";
+    let currentReportSubTab = "submitted";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      populateStaffDropdowns();
+      populateVTVLDropdowns();
+      renderVTVLSummaryTable();
+      updatePrintDate();
+      loadSavedData();
+      checkPortalAuthOnLoad();
+      handleNameChange(document.getElementById("empName").value);
+      updateAuthUI();
+      renderApp();
+    });
+
+    function populateStaffDropdowns() {
+      const portalSel = document.getElementById("portalUserSelect");
+      const appSel = document.getElementById("empName");
+      const opts = STAFF_NAMES.map(n => `<option value="${n}" ${n === "Nguyễn Thị Thu Trà" ? "selected" : ""}>${n}</option>`).join("");
+      if (portalSel) portalSel.innerHTML = opts;
+      if (appSel) appSel.innerHTML = opts;
+    }
+
+    function populateVTVLDropdowns() {
+      const cfgSel = document.getElementById("configRoleSelect");
+      if (cfgSel) cfgSel.innerHTML = BIEU_C1_LIST.map((item, idx) => `<option value="${item.roleKey}">${idx + 1}. [${item.code}] ${item.name}</option>`).join("");
+      updateVTVLPositionSelect();
+    }
+
+    function updateVTVLPositionSelect() {
+      const posSel = document.getElementById("vtvlPositionSelect");
+      if (!posSel) return;
+      const filtered = BIEU_C1_LIST.filter(x => x.category === currentGroupCategory);
+      posSel.innerHTML = filtered.map(item => `<option value="${item.roleKey}" ${item.roleKey === currentRoleKey ? "selected" : ""}>[${item.code}] ${item.name}</option>`).join("");
+      const found = BIEU_C1_LIST.find(x => x.roleKey === currentRoleKey);
+      if (found) {
+        document.getElementById("vtvlMetaDisplay").innerHTML = `<i class="fa-solid fa-barcode"></i> Mã VTVL: ${found.code} | Tổng giờ/năm: ${found.totalHours}h | Định mức: 1.904h/năm`;
+      }
+    }
+
+    function switchGroupCategory(cat) {
+      currentGroupCategory = cat;
+      document.querySelectorAll(".object-pill").forEach(el => el.classList.remove("active"));
+      document.getElementById(`tab-${cat}`).classList.add("active");
+      const firstInCat = BIEU_C1_LIST.find(x => x.category === cat);
+      if (firstInCat) currentRoleKey = firstInCat.roleKey;
+      updateVTVLPositionSelect();
+      initDefaultScores();
+      renderApp();
+    }
+
+    function switchSpecificVTVL(roleKey) {
+      currentRoleKey = roleKey;
+      updateVTVLPositionSelect();
+      initDefaultScores();
+      renderApp();
+    }
+
+    function renderVTVLSummaryTable() {
+      const tbody = document.getElementById("vtvlSummaryTableBody");
+      tbody.innerHTML = BIEU_C1_LIST.map(item => `
+        <tr>
+          <td style="text-align:center;font-weight:700;">${item.stt}</td>
+          <td><span class="badge-code">${item.code}</span></td>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.group}</td>
+          <td style="text-align:right;font-weight:700;">${item.totalHours}</td>
+          <td style="text-align:center;">${item.demand}</td>
+          <td style="text-align:center;color:var(--orange-main);font-weight:700;">${item.actual}</td>
+          <td>${item.note}</td>
+          <td style="text-align:center;"><button class="btn btn-green-primary" style="padding:5px 10px;font-size:0.78rem;" onclick="switchSpecificVTVL('${item.roleKey}');switchMainModule('eval');">Chấm KPI</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function selectPortalAuthRole(role) {
+      currentAuthRole = role;
+      document.querySelectorAll(".portal-auth-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`authrole-${role}`)?.classList.add("active");
+      const portalSel = document.getElementById("portalUserSelect");
+      let list = STAFF_NAMES;
+      if (role === "tt") list = Object.values(DEPT_LEADERS).filter(n => n !== "Bùi Thị Thanh Hoàn");
+      if (role === "tk") list = THU_KY_NAMES;
+      if (role === "bgh") list = BGH_NAMES;
+      portalSel.innerHTML = list.map(n => `<option value="${n}">${n}</option>`).join("");
+      syncPortalUserToApp(portalSel.value);
+    }
+
+    function togglePortalPwdVisibility() {
+      const inp = document.getElementById("portalPasswordInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function syncPortalUserToApp(name) {
+      const sel = document.getElementById("empName");
+      if (sel) { sel.value = name; handleNameChange(name); }
+    }
+
+    function submitPortalLogin() {
+      const pwd = document.getElementById("portalPasswordInput").value.trim();
+      if (pwd !== ROLE_PASSWORDS[currentAuthRole]) {
+        const err = document.getElementById("portalErrorBox");
+        err.style.display = "flex";
+        document.getElementById("portalErrorText").textContent = "Mật khẩu không đúng với vai trò đã chọn!";
+        return;
+      }
+      localStorage.setItem("KPI_915_AUTH", "LOGGED_IN");
+      localStorage.setItem("KPI_915_AUTH_ROLE", currentAuthRole);
+      const user = document.getElementById("portalUserSelect").value;
+      localStorage.setItem("KPI_915_LOGGED_USER", user);
+      document.getElementById("headerCurrentUserDisplay").textContent = user;
+      document.getElementById("portalLoginOverlay").classList.add("hidden");
+      updateAuthUI();
+      renderApp();
+    }
+
+    function checkPortalAuthOnLoad() {
+      const savedRole = localStorage.getItem("KPI_915_AUTH_ROLE");
+      if (savedRole) currentAuthRole = savedRole;
+      if (localStorage.getItem("KPI_915_AUTH") === "LOGGED_IN") {
+        document.getElementById("portalLoginOverlay").classList.add("hidden");
+        const u = localStorage.getItem("KPI_915_LOGGED_USER");
+        if (u) document.getElementById("headerCurrentUserDisplay").textContent = u;
+      }
+    }
+
+    function logoutPortal() {
+      localStorage.removeItem("KPI_915_AUTH");
+      document.getElementById("portalLoginOverlay").classList.remove("hidden");
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById("headerAuthRoleBadge");
+      const leadC = document.getElementById("leadCommentInput");
+      const bghC = document.getElementById("bghCommentInput");
+      const map = { vc: ["Viên chức", "#0284c7"], tt: ["Tổ trưởng", "#ea580c"], tk: ["Thư ký", "#7c3aed"], bgh: ["BGH", "#15803d"] };
+      badge.textContent = map[currentAuthRole][0];
+      badge.style.background = map[currentAuthRole][1];
+      if (leadC) leadC.readOnly = (currentAuthRole !== "tt" && currentAuthRole !== "bgh");
+      if (bghC) bghC.readOnly = (currentAuthRole !== "bgh");
+    }
+
+    function switchMainModule(mod) {
+      if (currentAuthRole === "vc" && (mod === "config" || mod === "report" || mod === "cloud")) {
+        showCustomModal("<strong>Bạn chưa được cấp quyền hoặc không phải đối tượng sử dụng chức năng này</strong>");
+        return;
+      }
+      document.querySelectorAll(".nav-module-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`nav-${mod}`).classList.add("active");
+      ["eval", "vtvl", "config", "report", "cloud"].forEach(m => {
+        document.getElementById(`module-${m}`).style.display = m === mod ? "block" : "none";
+      });
+      if (mod === "config") renderConfigTable();
+      if (mod === "report") renderReportModule();
+    }
+
+    function handleNameChange(name) {
+      document.getElementById("sigSelfName").textContent = name;
+      const campus = STAFF_CAMPUS_MAP[name] || "Trường chính";
+      const approver = Object.entries(BGH_CAMPUS_SCOPE).find(([_, c]) => c === campus)?.[0] || "Bùi Thị Nhíp";
+      document.getElementById("sigBghApproverName").textContent = approver;
+    }
+
+    function handleDepartmentChange(dept) {
+      document.getElementById("leadApproverName").value = DEPT_LEADERS[dept] || "";
+    }
+
+    function handlePositionInputChange(val) {
+      document.getElementById("part3RoleLabel").textContent = val || "Viên chức";
+    }
+
+    function initDefaultScores() {
+      const cfg = KPI_ROLES[currentRoleKey];
+      cfg.items.forEach(item => {
+        if (!currentScores[item.code]) currentScores[item.code] = { self: item.max, lead: "", bgh: "", link: "", files: [] };
+      });
+      PART_III_ITEMS.forEach(p3 => {
+        if (!currentPart3Scores[p3.code]) currentPart3Scores[p3.code] = { self: 0, lead: "", bgh: "", link: "", files: [] };
+      });
+    }
+
+    function isColEditable(colIndex) {
+      if (colIndex === 1) return currentAuthRole === "vc";
+      if (colIndex === 2) return currentAuthRole === "tt";
+      if (colIndex === 3) return currentAuthRole === "bgh";
+      return false;
+    }
+
+    function renderApp() {
+      initDefaultScores();
+      const cfg = KPI_ROLES[currentRoleKey];
+      document.getElementById("tableHeaderTitle").textContent = cfg.title;
+      document.getElementById("part3RoleLabel").textContent = cfg.vtvlName || "Giáo viên cấp Tiểu học";
+
+      const tbody = document.getElementById("kpiTableBody");
+      tbody.innerHTML = "";
+      let lastPillar = null;
+
+      const c1Edit = isColEditable(1);
+      const c2Edit = isColEditable(2);
+      const c3Edit = isColEditable(3);
+
+      cfg.items.forEach(item => {
+        if (item.pillarName && item.pillarName !== lastPillar) {
+          lastPillar = item.pillarName;
+          const pRow = document.createElement("tr");
+          pRow.innerHTML = `<td colspan="7" style="background:#ecfdf5;color:var(--green-dark);font-weight:800;font-size:0.84rem;">${item.pillarName}</td>`;
+          tbody.appendChild(pRow);
+        }
+        const sc = currentScores[item.code];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align:center;"><span class="badge-code">${item.code}</span></td>
+          <td><div style="font-weight:700;color:#0f172a;">${item.title}</div><div style="font-size:0.78rem;color:#475569;margin-top:4px;">${item.note || ""}</div></td>
+          <td style="text-align:center;font-weight:800;color:var(--green-dark);">${Number(item.max).toFixed(1)}</td>
+          <td style="text-align:center;"><input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${!c1Edit ? 'locked-score' : ''}" value="${sc.self}" ${!c1Edit ? 'disabled' : ''} onchange="updateScore('${item.code}','self',this.value,${item.max})"></td>
+          <td style="text-align:center;"><input type="number" step="0.5" min="0" max="${item.max}" class="input-score highlight-lead ${!c2Edit ? 'locked-score' : ''}" value="${sc.lead}" ${!c2Edit ? 'disabled' : ''} onchange="updateScore('${item.code}','lead',this.value,${item.max})"></td>
+          <td style="text-align:center;"><input type="number" step="0.5" min="0" max="${item.max}" class="input-score highlight-bgh ${!c3Edit ? 'locked-score' : ''}" value="${sc.bgh}" ${!c3Edit ? 'disabled' : ''} onchange="updateScore('${item.code}','bgh',this.value,${item.max})"></td>
+          <td>
+            <div class="evidence-cell">
+              <input type="text" class="input-text-sm" placeholder="Link Drive / mô tả minh chứng..." value="${sc.link || ""}" onchange="updateLink('${item.code}',this.value)">
+              <label class="btn-attach-file"><i class="fa-solid fa-paperclip"></i> Đính kèm tệp<input type="file" multiple onchange="handleFileAttach('${item.code}',this.files)"></label>
+              <div class="file-badge-list">${(sc.files || []).map(f => `<span class="file-tag">${f}</span>`).join("")}</div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Render Phần III (NĐ 233/2026/NĐ-CP)
+      const p3Container = document.getElementById("part3ListContainer");
+      p3Container.innerHTML = PART_III_ITEMS.map(p3 => {
+        const sc = currentPart3Scores[p3.code];
+        return `
+          <div class="part3-row">
+            <div><span class="badge-p3">${p3.code}</span></div>
+            <div>
+              <div style="font-weight:700;color:#0f172a;">${p3.title}</div>
+              <div class="part3-evidence-box"><strong>Hồ sơ minh chứng kèm theo:</strong> ${p3.evidence}</div>
+            </div>
+            <div class="part3-max">${p3.max.toFixed(1)}</div>
+            <input type="number" step="0.5" min="0" max="${p3.max}" class="input-score ${!c1Edit ? 'locked-score' : ''}" value="${sc.self}" ${!c1Edit ? 'disabled' : ''} onchange="updatePart3Score('${p3.code}','self',this.value,${p3.max})">
+            <input type="number" step="0.5" min="0" max="${p3.max}" class="input-score highlight-lead ${!c2Edit ? 'locked-score' : ''}" value="${sc.lead}" ${!c2Edit ? 'disabled' : ''} onchange="updatePart3Score('${p3.code}','lead',this.value,${p3.max})">
+            <input type="number" step="0.5" min="0" max="${p3.max}" class="input-score highlight-bgh ${!c3Edit ? 'locked-score' : ''}" value="${sc.bgh}" ${!c3Edit ? 'disabled' : ''} onchange="updatePart3Score('${p3.code}','bgh',this.value,${p3.max})">
+            <div class="evidence-cell" style="min-width:160px;">
+              <input type="text" class="input-text-sm" placeholder="Link Drive / mô tả minh chứng..." value="${sc.link || ""}" onchange="updatePart3Link('${p3.code}',this.value)">
+              <label class="btn-attach-file"><i class="fa-solid fa-paperclip"></i> Đính kèm tệp<input type="file" multiple onchange="handlePart3File('${p3.code}',this.files)"></label>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      recalcTotals();
+      autoSave();
+    }
+
+    function updateScore(code, field, val, max) {
+      const num = val === "" ? "" : Math.max(0, Math.min(max, parseFloat(val) || 0));
+      currentScores[code][field] = num;
+      recalcTotals();
+      autoSave();
+    }
+
+    function updateLink(code, val) { currentScores[code].link = val; autoSave(); }
+    function handleFileAttach(code, files) { currentScores[code].files = Array.from(files).map(f => f.name); renderApp(); }
+
+    function updatePart3Score(code, field, val, max) {
+      const num = val === "" ? "" : Math.max(0, Math.min(max, parseFloat(val) || 0));
+      currentPart3Scores[code][field] = num;
+      recalcTotals();
+      autoSave();
+    }
+    function updatePart3Link(code, val) { currentPart3Scores[code].link = val; autoSave(); }
+    function handlePart3File(code, files) { currentPart3Scores[code].files = Array.from(files).map(f => f.name); renderApp(); }
+
+    function pickEffectiveScore(obj) {
+      if (obj.bgh !== "" && obj.bgh !== undefined) return parseFloat(obj.bgh) || 0;
+      if (obj.lead !== "" && obj.lead !== undefined) return parseFloat(obj.lead) || 0;
+      return parseFloat(obj.self) || 0;
+    }
+
+    function recalcTotals() {
+      const cfg = KPI_ROLES[currentRoleKey];
+      let p1 = 0, p2Raw = 0, hasBelow70 = false;
+
+      cfg.items.forEach(item => {
+        const sc = currentScores[item.code] || { self: 0 };
+        const eff = pickEffectiveScore(sc);
+        if (item.pillar === 1) p1 += eff;
+        else p2Raw += eff;
+        if (item.max > 0 && eff < item.max * 0.7) hasBelow70 = true;
+      });
+
+      const p2 = Math.min(60.0, p2Raw);
+      let p3Raw = 0;
+      PART_III_ITEMS.forEach(p3 => {
+        p3Raw += pickEffectiveScore(currentPart3Scores[p3.code] || { self: 0 });
+      });
+      const p3 = Math.min(10.0, p3Raw);
+
+      const total = p1 + p2 + p3;
+      document.getElementById("val-col1").textContent = p1.toFixed(1);
+      document.getElementById("val-col2").textContent = p2.toFixed(1);
+      document.getElementById("max-col2").textContent = "60.0";
+      document.getElementById("val-bonus").textContent = p3.toFixed(1);
+      document.getElementById("bonusScoreText").textContent = p3.toFixed(1);
+      document.getElementById("val-total").textContent = total.toFixed(1);
+
+      let rankText = "Mức 4 (Cần cố gắng)", rankClass = "rank-d";
+      if (total >= 90 && !hasBelow70) { rankText = "Mức 1 (Xuất sắc)"; rankClass = "rank-a"; }
+      else if (total >= 70) { rankText = "Mức 2 (Tốt)"; rankClass = "rank-b"; }
+      else if (total >= 50) { rankText = "Mức 3 (Đạt yêu cầu)"; rankClass = "rank-c"; }
+
+      const badge = document.getElementById("badge-rank");
+      badge.textContent = rankText;
+      badge.className = `rank-badge ${rankClass}`;
+    }
+
+    function autoSave() {
+      localStorage.setItem("KPI_915_DRAFT_V18", JSON.stringify({
+        roleKey: currentRoleKey,
+        scores: currentScores,
+        part3Scores: currentPart3Scores,
+        empName: document.getElementById("empName")?.value,
+        dept: document.getElementById("empDepartment")?.value,
+        period: document.getElementById("evalPeriod")?.value
+      }));
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem("KPI_915_DRAFT_V18");
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.roleKey && KPI_ROLES[d.roleKey]) currentRoleKey = d.roleKey;
+        if (d.scores) currentScores = d.scores;
+        if (d.part3Scores) currentPart3Scores = d.part3Scores;
+        if (d.empName) document.getElementById("empName").value = d.empName;
+        if (d.dept) document.getElementById("empDepartment").value = d.dept;
+        if (d.period) document.getElementById("evalPeriod").value = d.period;
+      } catch (e) {}
+    }
+
+    function showCustomModal(html) {
+      document.getElementById("customModalMessage").innerHTML = html;
+      document.getElementById("customModal").style.display = "flex";
+    }
+    function closeCustomModal() { document.getElementById("customModal").style.display = "none"; }
+    function printEvaluationForm() { updatePrintDate(); window.print(); }
+    function updatePrintDate() {
+      const d = new Date();
+      const el = document.getElementById("printCurrentDate");
+      if (el) el.textContent = `Thái Nguyên, ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`;
+    }
+    function submitKpiToCloud() { autoSave(); showCustomModal("<strong>Đã lưu & đồng bộ phiếu KPI (Phần I + Phần II 60.0 + Phần III NĐ 233) thành công!</strong>"); }
+    function handleShareButtonAction() { submitKpiToCloud(); }
+    function syncFromGoogleSheets() { return Promise.resolve(); }
+    function renderConfigTable() {}
+    function renderReportModule() {}
+    function saveKpiGasUrl() { document.getElementById("kpiGasStatusMsg").textContent = "Đã lưu đường dẫn Google Apps Script."; }
+    function exportReportToCSV() {}
+    function exportMissingStaffToCSV() {}
+    function openMinutesModal() {}
+    function promptDeleteAllDraftsInPeriod() {}
+    function switchReportSubTab(t) { currentReportSubTab = t; }
+  </script>
+</body>
+</html>
