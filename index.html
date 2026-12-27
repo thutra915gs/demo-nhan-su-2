@@ -2170,20 +2170,28 @@ const DEFAULT_KPI_ROLES = {};
     }
 
     function exportReportToCSV() {
-      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
-      const rows = getAllStoredRecords().filter(r => !period || r.period === period);
-      const header = ["STT", "Ho va ten", "Vi tri viec lam", "To chuyen mon", "Ky", "Trang thai", "Tu cham", "To truong", "BGH duyet", "Tong diem", "Xep loai"];
-      const csvLines = [header.join(",")].concat(rows.map((r, i) => [
-        i + 1, `"${r.empName}"`, `"${r.roleName || ""}"`, `"${r.dept}"`, `"${r.period}"`, `"${r.statusLabel || ""}"`,
-        r.selfTotal ?? "", r.leadTotal ?? "", r.bghTotal ?? "", r.total ?? "", `"${r.rankText || ""}"`
-      ].join(",")));
-      const blob = new Blob(["﻿" + csvLines.join("
-")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `Bao_cao_KPI_${period.replace(/[^a-zA-Z0-9]/g, "_") || "ky_nay"}.csv`;
-      a.click();
-    }
+  const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
+  const rows = getAllStoredRecords().filter(r => !period || r.period === period);
+  const header = ["STT", "Ho va ten", "Vi tri viec lam", "To chuyen mon", "Ky", "Trang thai", "Tu cham", "To truong", "BGH duyet", "Tong diem", "Xep loai"];
+  const csvLines = [header.join(",")].concat(rows.map((r, i) => [
+    i + 1,
+    `"${r.empName}"`,
+    `"${r.roleName || ""}"`,
+    `"${r.dept}"`,
+    `"${r.period}"`,
+    `"${r.statusLabel || ""}"`,
+    r.selfTotal ?? "",
+    r.leadTotal ?? "",
+    r.bghTotal ?? "",
+    r.total ?? "",
+    `"${r.rankText || ""}"`
+  ].join(",")));
+  const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Bao_cao_KPI_${(period || "ky_nay").replace(/[^a-zA-Z0-9]/g, "_")}.csv`;
+  a.click();
+}
 
     function openMinutesModal() {
       const period = (document.getElementById("reportFilterPeriod")?.value || "Tháng 11/2026").trim();
