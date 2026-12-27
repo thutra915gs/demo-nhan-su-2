@@ -1641,6 +1641,34 @@ const DEFAULT_KPI_ROLES = {};
       document.getElementById("portalLoginOverlay").classList.remove("hidden");
     }
 
+    function syncEmpNameDropdownByScope() {
+      const sel = document.getElementById("empName");
+      if (!sel) return;
+      const allowed = sortVietnameseNames(getAllowedStaffForCurrentUser());
+      if (currentAuthRole === "vc") {
+        const actor = normalizeNameKey(document.getElementById("headerCurrentUserDisplay")?.textContent || "");
+        const list = actor ? [actor] : sortVietnameseNames(STAFF_NAMES);
+        sel.innerHTML = list.map(n => `<option value="${n}">${n}</option>`).join("");
+        if (actor) sel.value = actor;
+        return;
+      }
+      if (currentAuthRole === "tk") {
+        const prev = sel.value;
+        sel.innerHTML = sortVietnameseNames(STAFF_NAMES).map(n => `<option value="${n}">${n}</option>`).join("");
+        if (prev) sel.value = prev;
+        return;
+      }
+      if (allowed.length > 0) {
+        const prev = sel.value;
+        sel.innerHTML = allowed.map(n => `<option value="${n}">${n}</option>`).join("");
+        const nextVal = allowed.includes(prev) ? prev : allowed[0];
+        sel.value = nextVal;
+        handleNameChange(nextVal);
+      } else {
+        sel.innerHTML = `<option value="">-- Không có hồ sơ trong phạm vi --</option>`;
+      }
+    }
+
     function updateAuthUI() {
       const badge = document.getElementById("headerAuthRoleBadge");
       const leadC = document.getElementById("leadCommentInput");
@@ -1650,6 +1678,7 @@ const DEFAULT_KPI_ROLES = {};
       badge.style.background = map[currentAuthRole][1];
       if (leadC) leadC.readOnly = (currentAuthRole !== "tt" && currentAuthRole !== "bgh");
       if (bghC) bghC.readOnly = (currentAuthRole !== "bgh");
+      syncEmpNameDropdownByScope();
     }
 
     function switchMainModule(mod) {
@@ -2167,60 +2196,102 @@ const DEFAULT_KPI_ROLES = {};
       updateReviewQueueBanner(period);
     }
 
-    function isPrincipalUser(name) {
-      return (name || "").trim() === "Bùi Thị Thanh Hoàn";
-    }
-
-    function isVicePrincipalUser(name) {
-      return PHT_NAMES.includes((name || "").trim());
-    }
-
-    function getLeadDeptForUser(name) {
-      const n = (name || "").trim();
-      const hit = Object.entries(DEPT_LEADERS).find(([dept, leader]) => dept !== "Ban Giám hiệu" && leader === n);
-      return hit ? hit[0] : "";
+    function normalizeNameKey(n) {
+      return (n || "").replace(/\s+/g, " ").trim();
     }
 
     function getMemberDeptStrict(empName, fallbackDept) {
-      const n = (empName || "").trim();
+      const n = normalizeNameKey(empName);
       for (const [dept, members] of Object.entries(DEPT_MEMBERS || {})) {
-        if (Array.isArray(members) && members.includes(n)) return dept;
+        if (Array.isArray(members) && members.some(m => normalizeNameKey(m) === n)) {
+          return dept;
+        }
       }
-      return (STAFF_DEPT_MAP[n] || fallbackDept || "").trim();
+      if (STAFF_DEPT_MAP && STAFF_DEPT_MAP[n]) return STAFF_DEPT_MAP[n];
+      return (fallbackDept || "").trim();
+    }
+
+    function getStaffCampusStrict(empName) {
+      const n = normalizeNameKey(empName);
+      if (STAFF_CAMPUS_MAP && STAFF_CAMPUS_MAP[n]) return STAFF_CAMPUS_MAP[n];
+      const dept = getMemberDeptStrict(n, "");
+      if (dept === "Tổ 1, 2, 3") return "Tiểu học Gia Sàng";
+      if (dept === "Tổ 4, 5") return "Tiểu học Gia Sàng";
+      if (dept === "Tổ KHXH" || dept === "Tổ KHTN" || dept === "Tổ Ngoại ngữ - GDTC - NT") return "THCS Gia Sàng";
+      return "Trường chính";
+    }
+
+    function getLeadDeptForUser(name) {
+      const n = normalizeNameKey(name);
+      const hit = Object.entries(DEPT_LEADERS || {}).find(([dept, leader]) => dept !== "Ban Giám hiệu" && normalizeNameKey(leader) === n);
+      return hit ? hit[0] : "";
+    }
+
+    function isPrincipalUser(name) {
+      return normalizeNameKey(name) === "Bùi Thị Thanh Hoàn";
+    }
+
+    function isVicePrincipalUser(name) {
+      const n = normalizeNameKey(name);
+      return (PHT_NAMES || []).some(p => normalizeNameKey(p) === n);
     }
 
     function canCurrentReviewerAccessRecord(record) {
       if (!record) return false;
-      const actor = (document.getElementById("headerCurrentUserDisplay")?.textContent || "").trim();
-      const targetName = (record.empName || "").trim();
+      const actor = normalizeNameKey(document.getElementById("headerCurrentUserDisplay")?.textContent || "");
+      const targetName = normalizeNameKey(record.empName || "");
       const targetDept = getMemberDeptStrict(targetName, record.dept);
-      const targetCampus = getStaffCampus(targetName);
+      const targetCampus = getStaffCampusStrict(targetName);
 
       if (currentAuthRole === "tk") return true;
 
       if (currentAuthRole === "tt") {
-        // Tổ trưởng chỉ nhận đúng phiếu của tổ viên tổ mình, KHÔNG nhận phiếu của BGH/PHT hoặc tổ khác
-        if (BGH_NAMES.includes(targetName) || targetDept === "Ban Giám hiệu") return false;
+        if ((BGH_NAMES || []).some(b => normalizeNameKey(b) === targetName) || targetDept === "Ban Giám hiệu") return false;
         const leadDept = getLeadDeptForUser(actor);
         if (!leadDept) return false;
         return targetDept === leadDept;
       }
 
       if (currentAuthRole === "bgh") {
-        // Hiệu trưởng chỉ nhận phiếu của 3 Phó Hiệu trưởng
         if (isPrincipalUser(actor)) {
           return isVicePrincipalUser(targetName);
         }
-        // Phó Hiệu trưởng chỉ nhận phiếu của viên chức/GV/NV thuộc phân hiệu mình quản lý (không nhận PHT/HT)
         if (isVicePrincipalUser(actor)) {
-          if (BGH_NAMES.includes(targetName) || targetDept === "Ban Giám hiệu") return false;
+          if ((BGH_NAMES || []).some(b => normalizeNameKey(b) === targetName) || targetDept === "Ban Giám hiệu") return false;
           const scopeCampus = BGH_CAMPUS_SCOPE[actor];
-          return scopeCampus ? targetCampus === scopeCampus : true;
+          if (!scopeCampus) return false;
+          return targetCampus === scopeCampus;
         }
+        return false;
       }
       return false;
     }
 
+    function getAllowedStaffForCurrentUser() {
+      const actor = normalizeNameKey(document.getElementById("headerCurrentUserDisplay")?.textContent || "");
+      if (currentAuthRole === "vc") {
+        return actor ? [actor] : STAFF_NAMES.slice();
+      }
+      if (currentAuthRole === "tk") {
+        return STAFF_NAMES.slice();
+      }
+      if (currentAuthRole === "tt") {
+        const leadDept = getLeadDeptForUser(actor);
+        if (!leadDept) return [];
+        return (DEPT_MEMBERS[leadDept] || []).filter(n => !(BGH_NAMES || []).includes(n));
+      }
+      if (currentAuthRole === "bgh") {
+        if (isPrincipalUser(actor)) {
+          return PHT_NAMES.slice();
+        }
+        if (isVicePrincipalUser(actor)) {
+          const scopeCampus = BGH_CAMPUS_SCOPE[actor];
+          if (!scopeCampus) return [];
+          return STAFF_NAMES.filter(n => !(BGH_NAMES || []).includes(n) && getStaffCampusStrict(n) === scopeCampus);
+        }
+      }
+      return [];
+    }
     function getQueueRecordsForCurrentUser(period) {
       const all = getAllStoredRecords();
       return all.filter(r => {
@@ -2306,6 +2377,13 @@ const DEFAULT_KPI_ROLES = {};
         updatedAt: new Date().toISOString()
       };
 
+      if (currentAuthRole === "tt" || currentAuthRole === "bgh") {
+        const guardRec = { empName, dept, period };
+        if (!canCurrentReviewerAccessRecord(guardRec)) {
+          showCustomModal("<strong>Hồ sơ này không thuộc phạm vi thẩm định/phê duyệt của tài khoản hiện tại.</strong>");
+          return;
+        }
+      }
       const all = getAllStoredRecords();
       const idx = all.findIndex(x => x.empName === empName && x.period === period);
       if (idx >= 0) all[idx] = Object.assign({}, all[idx], record);
