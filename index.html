@@ -1502,6 +1502,7 @@ const DEFAULT_KPI_ROLES = {};
       handleNameChange(document.getElementById("empName").value);
       updateAuthUI();
       renderApp();
+      refreshCloudBadge();
     });
 
     
@@ -1519,7 +1520,8 @@ const DEFAULT_KPI_ROLES = {};
     function populateStaffDropdowns() {
       const portalSel = document.getElementById("portalUserSelect");
       const appSel = document.getElementById("empName");
-      const opts = STAFF_NAMES.map(n => `<option value="${n}" ${n === "Nguyễn Thị Thu Trà" ? "selected" : ""}>${n}</option>`).join("");
+      const sorted = sortVietnameseNames(STAFF_NAMES);
+      const opts = sorted.map(n => `<option value="${n}" ${n === "Nguyễn Thị Thu Trà" ? "selected" : ""}>${n}</option>`).join("");
       if (portalSel) portalSel.innerHTML = opts;
       if (appSel) appSel.innerHTML = opts;
     }
@@ -1585,6 +1587,7 @@ const DEFAULT_KPI_ROLES = {};
       if (role === "tt") list = Object.values(DEPT_LEADERS).filter(n => n !== "Bùi Thị Thanh Hoàn");
       if (role === "tk") list = THU_KY_NAMES;
       if (role === "bgh") list = BGH_NAMES;
+      list = sortVietnameseNames(list);
       portalSel.innerHTML = list.map(n => `<option value="${n}">${n}</option>`).join("");
       syncPortalUserToApp(portalSel.value);
     }
