@@ -1802,6 +1802,21 @@ const DEFAULT_KPI_ROLES = {};
       return 0;
     }
 
+    function computeRankWithPenalty(total, hasBelow70) {
+      let level = 4;
+      if (total >= 90) level = 1;
+      else if (total >= 70) level = 2;
+      else if (total >= 50) level = 3;
+      if (hasBelow70) level = Math.min(4, level + 1);
+      const map = {
+        1: { text: "Mức 1 (Xuất sắc)", cls: "rank-a" },
+        2: { text: "Mức 2 (Tốt)", cls: "rank-b" },
+        3: { text: "Mức 3 (Đạt yêu cầu)", cls: "rank-c" },
+        4: { text: "Mức 4 (Cần cố gắng)", cls: "rank-d" }
+      };
+      return map[level];
+    }
+
     function recalcTotals() {
       const cfg = KPI_ROLES[currentRoleKey] || { items: [] };
       let p1 = 0, p1Max = 0, p2Raw = 0, p2MaxRaw = 0, hasBelow70 = false;
@@ -1834,10 +1849,9 @@ const DEFAULT_KPI_ROLES = {};
       if (document.getElementById("bonusScoreText")) document.getElementById("bonusScoreText").textContent = p3.toFixed(1);
       if (document.getElementById("val-total")) document.getElementById("val-total").textContent = total.toFixed(1);
 
-      let rankText = "Mức 4 (Cần cố gắng)", rankClass = "rank-d";
-      if (total >= 90 && !hasBelow70) { rankText = "Mức 1 (Xuất sắc)"; rankClass = "rank-a"; }
-      else if (total >= 70) { rankText = "Mức 2 (Tốt)"; rankClass = "rank-b"; }
-      else if (total >= 50) { rankText = "Mức 3 (Đạt yêu cầu)"; rankClass = "rank-c"; }
+      const rankInfo = computeRankWithPenalty(total, hasBelow70);
+      const rankText = rankInfo.text;
+      const rankClass = rankInfo.cls;
 
       const badge = document.getElementById("badge-rank");
       badge.textContent = rankText;
@@ -2045,7 +2059,13 @@ const DEFAULT_KPI_ROLES = {};
 
       updateRecordWorkflowUI();
       renderReportModule();
-      showCustomModal(`<strong>Đã lưu & gửi phiếu KPI thành công!</strong><br>• Viên chức: <strong>${empName}</strong> (${dept})<br>• Kỳ: <strong>${period}</strong> • Trạng thái: <strong>${statusLabel}</strong><br>• Tổng điểm: <strong>${comp.total.toFixed(1)} (${comp.rankText})</strong>`);
+      showCustomModal(`
+        <div style="line-height:1.7;">
+          <p>Kính gửi <strong>${empName}</strong>,</p>
+          <p>Phiếu đánh giá KPI kỳ <strong>${period}</strong> (Tổ: <strong>${dept}</strong>) của anh/chị đã được ghi nhận và chuyển tới cấp thẩm định (<strong>${statusLabel}</strong>).</p>
+          <p style="margin-top:8px;">Tổng điểm: <strong>${comp.total.toFixed(1)}</strong> — Xếp loại: <strong>${comp.rankText}</strong>.</p>
+        </div>
+      `);
     }
 
     function handleShareButtonAction() { submitKpiToCloud(); }
@@ -2170,49 +2190,67 @@ const DEFAULT_KPI_ROLES = {};
     }
 
     function exportReportToCSV() {
-  const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
-  const rows = getAllStoredRecords().filter(r => !period || r.period === period);
-  const header = ["STT", "Ho va ten", "Vi tri viec lam", "To chuyen mon", "Ky", "Trang thai", "Tu cham", "To truong", "BGH duyet", "Tong diem", "Xep loai"];
-  const csvLines = [header.join(",")].concat(rows.map((r, i) => [
-    i + 1,
-    `"${r.empName}"`,
-    `"${r.roleName || ""}"`,
-    `"${r.dept}"`,
-    `"${r.period}"`,
-    `"${r.statusLabel || ""}"`,
-    r.selfTotal ?? "",
-    r.leadTotal ?? "",
-    r.bghTotal ?? "",
-    r.total ?? "",
-    `"${r.rankText || ""}"`
-  ].join(",")));
-  const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `Bao_cao_KPI_${(period || "ky_nay").replace(/[^a-zA-Z0-9]/g, "_")}.csv`;
-  a.click();
-}
+      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
+      const rows = getAllStoredRecords().filter(r => !period || r.period === period);
+      const header = ["STT", "Ho va ten", "Vi tri viec lam", "To chuyen mon", "Ky", "Trang thai", "Tu cham", "To truong", "BGH duyet", "Tong diem", "Xep loai"];
+      const csvLines = [header.join(",")].concat(rows.map((r, i) => [
+        i + 1, `"${r.empName}"`, `"${r.roleName || ""}"`, `"${r.dept}"`, `"${r.period}"`, `"${r.statusLabel || ""}"`,
+        r.selfTotal ?? "", r.leadTotal ?? "", r.bghTotal ?? "", r.total ?? "", `"${r.rankText || ""}"`
+      ].join(",")));
+      const blob = new Blob(["﻿" + csvLines.join("\\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Bao_cao_KPI_${period.replace(/[^a-zA-Z0-9]/g, "_") || "ky_nay"}.csv`;
+      a.click();
+    }
 
     function openMinutesModal() {
       const period = (document.getElementById("reportFilterPeriod")?.value || "Tháng 11/2026").trim();
-      const rows = getAllStoredRecords().filter(r => !period || r.period === period);
-      const html = `<div class="minutes-paper">
-        <div style="text-align:center;font-weight:800;text-transform:uppercase;margin-bottom:10px;">BIÊN BẢN HỌP BÌNH XÉT, THẨM ĐỊNH KPI THEO VTVL<br>KỲ ĐÁNH GIÁ: ${period}</div>
-        <p><strong>Tổng số hồ sơ đã nộp:</strong> ${rows.length} / ${STAFF_NAMES.length}</p>
-        <table><thead><tr><th>STT</th><th>Họ và tên</th><th>Tổ</th><th>Điểm tổng</th><th>Xếp loại</th><th>Trạng thái</th></tr></thead><tbody>
-        ${rows.map((r, i) => `<tr><td>${i+1}</td><td>${r.empName}</td><td>${r.dept}</td><td>${Number(r.total||0).toFixed(1)}</td><td>${r.rankText||""}</td><td>${r.statusLabel||""}</td></tr>`).join("")}
-        </tbody></table>
-      </div>`;
-      showCustomModal(html);
+      const deptFilter = document.getElementById("reportFilterDept")?.value || "ALL";
+      const allRows = getAllStoredRecords().filter(r => !period || r.period === period);
+      const rows = deptFilter === "ALL" ? allRows : allRows.filter(r => r.dept === deptFilter);
+      const htmlDoc = `
+        <div class="minutes-paper">
+          <table style="width:100%;border:none;margin-bottom:10px;">
+            <tr style="border:none;">
+              <td style="width:45%;border:none;text-align:center;"><strong>UBND PHƯỜNG GIA SÀNG</strong><br><strong>TRƯỜNG TIỂU HỌC VÀ THCS 915 GIA SÀNG</strong></td>
+              <td style="width:55%;border:none;text-align:center;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><strong>Độc lập - Tự do - Hạnh phúc</strong></td>
+            </tr>
+          </table>
+          <div style="text-align:center;font-weight:800;text-transform:uppercase;margin:10px 0;">BIÊN BẢN HỌP BÌNH XÉT, THẨM ĐỊNH KPI THEO VTVL<br><span style="font-size:0.86rem;font-weight:600;text-transform:none;">Kỳ đánh giá: ${period} • Phạm vi: ${deptFilter === "ALL" ? "Toàn trường" : deptFilter}</span></div>
+          <p><strong>I. Thành phần tham dự:</strong> Ban Giám hiệu, Tổ trưởng chuyên môn, Thư ký hội đồng và viên chức liên quan.</p>
+          <p><strong>II. Tổng hợp kết quả:</strong> Đã tiếp nhận <strong>${rows.length}</strong> hồ sơ trong phạm vi lọc (Toàn trường: ${allRows.length} / ${STAFF_NAMES.length}).</p>
+          <table>
+            <thead>
+              <tr><th>STT</th><th>Họ và tên</th><th>Vị trí việc làm</th><th>Tổ</th><th style="text-align:center;">Tự chấm</th><th style="text-align:center;">Tổ trưởng</th><th style="text-align:center;">BGH</th><th style="text-align:center;">Tổng</th><th>Xếp loại</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, i) => `<tr><td style="text-align:center;">${i+1}</td><td>${r.empName}</td><td>${r.roleName || r.position || ""}</td><td>${r.dept}</td><td style="text-align:center;">${r.selfTotal ?? ""}</td><td style="text-align:center;">${r.leadTotal === "" ? "-" : r.leadTotal}</td><td style="text-align:center;">${r.bghTotal === "" ? "-" : r.bghTotal}</td><td style="text-align:center;font-weight:700;">${Number(r.total||0).toFixed(1)}</td><td>${r.rankText||""}</td></tr>`).join("")}
+            </tbody>
+          </table>
+          <div class="signature-grid" style="margin-top:24px;">
+            <div><div class="sig-role">Thư Ký Hội Đồng</div><div class="sig-sub">(Ký, ghi rõ họ tên)</div><div class="sig-name">Lê Thị Thanh Thuỷ</div></div>
+            <div><div class="sig-role">Tổ Trưởng Thẩm Định</div><div class="sig-sub">(Ký, ghi rõ họ tên)</div><div class="sig-name">${DEPT_LEADERS[deptFilter] || "Đại diện các Tổ"}</div></div>
+            <div><div class="sig-role">Hiệu Trưởng / Chủ Tọa</div><div class="sig-sub">(Ký tên, đóng dấu)</div><div class="sig-name">Bùi Thị Thanh Hoàn</div></div>
+          </div>
+          <div style="text-align:right;margin-top:16px;" class="no-print"><button class="btn btn-green-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> In Biên bản</button></div>
+        </div>`;
+      showCustomModal(htmlDoc);
     }
 
     function promptDeleteAllDraftsInPeriod() {
-      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
-      const remaining = getAllStoredRecords().filter(r => period && r.period !== period);
+      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim() || "kỳ này";
+      const pass = prompt(`Nhập mật khẩu quản trị để xóa dữ liệu kỳ "${period}":`);
+      if (pass === null) return;
+      if (pass.trim() !== "admin9152026") {
+        showCustomModal("<strong>Mật khẩu không đúng.</strong> Thao tác xóa dữ liệu đã bị hủy để bảo vệ hồ sơ.");
+        return;
+      }
+      const remaining = getAllStoredRecords().filter(r => r.period !== period);
       saveAllStoredRecords(remaining);
       updateRecordWorkflowUI();
       renderReportModule();
-      showCustomModal(`<strong>Đã xóa dữ liệu nháp/hồ sơ của kỳ ${period || "hiện tại"}.</strong>`);
+      showCustomModal(`<strong>Đã xác thực và xóa dữ liệu kỳ ${period}.</strong>`);
     }
     function renderConfigTable() {}
     function exportMissingStaffToCSV() {}
