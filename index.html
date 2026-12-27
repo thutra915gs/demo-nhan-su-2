@@ -1399,7 +1399,7 @@ const DEFAULT_KPI_ROLES = {};
       };
     }
 
-    DEFAULT_KPI_ROLES["bgh_ht"] = {
+        DEFAULT_KPI_ROLES["bgh_ht"] = {
       vtvlCode: "CSGD.LĐQL.01.GS",
       vtvlName: "Hiệu trưởng (Người đứng đầu đơn vị sự nghiệp)",
       title: "BẢNG TIÊU CHÍ ĐÁNH GIÁ KPI - HIỆU TRƯỞNG (CSGD.LĐQL.01.GS)",
@@ -1414,6 +1414,9 @@ const DEFAULT_KPI_ROLES = {};
           note: "• Xây dựng kế hoạch năm học, quy chế chi tiêu nội bộ, đề án VTVL tinh gọn (10đ).<br>• Phân công rõ người, rõ việc, chỉ đạo các bộ phận hoàn thành 100% chỉ tiêu (10đ).<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Ban hành kế hoạch năm học, quy chế nội bộ, đề án VTVL chậm tiến độ hoặc thiếu tính đồng bộ giữa trường chính và các phân hiệu: Trừ 3.0 – 5.0 điểm.<br>• Phân công nhiệm vụ chồng chéo, để bộ phận/tổ chuyên môn không hoàn thành chỉ tiêu kế hoạch được giao: Trừ 3.0 – 5.0 điểm.</div>"
         },
         {
+          pillar: 2,
+          pillarName: "PHẦN II: NHIỆM VỤ QUẢN TRỊ ĐIỀU HÀNH THEO VTVL (CSGD.LĐQL.01.GS - 59.5 ĐIỂM)",
+          code: "NV.TH&THCS915.HT.02",
           title: "Bảo đảm an toàn học đường, công tác bán trú và kỷ cương nề nếp toàn trường",
           max: 17.0,
           note: "• Giám sát chặt chẽ bếp ăn bán trú, vệ sinh ATTP, phòng chống dịch bệnh và PCCC (10đ).<br>• Duy trì nề nếp, kỷ cương học sinh và đội ngũ giáo viên tại trường chính và các phân hiệu (10đ).<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Buông lỏng quản lý, kiểm tra để xảy ra mất an toàn vệ sinh thực phẩm bếp ăn bán trú, tai nạn thương tích nghiêm trọng hoặc cháy nổ: Trừ 5.0 – 10.0 điểm/vụ việc.<br>• Kỷ cương nề nếp đội ngũ hoặc học sinh tại trường chính và phân hiệu lỏng lẻo, vi phạm quy chế chuyên môn kéo dài: Trừ 3.0 – 5.0 điểm.</div>"
@@ -1423,15 +1426,12 @@ const DEFAULT_KPI_ROLES = {};
           pillarName: "PHẦN II: NHIỆM VỤ QUẢN TRỊ ĐIỀU HÀNH THEO VTVL (CSGD.LĐQL.01.GS - 59.5 ĐIỂM)",
           code: "NV.TH&THCS915.HT.03",
           title: "Công khai minh bạch tài chính, tài sản công và giải quyết kiến nghị dân chủ",
-          pillar: 2,
-          pillarName: "PHẦN II: NHIỆM VỤ QUẢN TRỊ ĐIỀU HÀNH THEO VTVL (CSGD.LĐQL.01.GS - 59.5 ĐIỂM)",
-          code: "NV.TH&THCS915.HT.02",
           max: 13.0,
           note: "• Thực hiện công khai thu chi, quy chế dân chủ cơ sở đúng quy định (5đ).<br>• Lắng nghe, giải quyết kịp thời 100% kiến nghị của giáo viên, phụ huynh (5đ).<br>• Phối hợp hiệu quả với Chi bộ, Công đoàn, Đoàn Đội và Ban đại diện CMHS (5đ).<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Thực hiện công khai tài chính, tài sản công, quy chế dân chủ cơ sở chậm hạn hoặc thiếu minh bạch: Trừ 3.0 – 5.0 điểm.<br>• Giải quyết kiến nghị của giáo viên, phụ huynh chậm trễ để phát sinh đơn thư vượt cấp hoặc thiếu phối hợp với các đoàn thể: Trừ 2.5 – 5.0 điểm.</div>"
         },
         {
           pillar: 2,
-          pillarName: "PHẦN II: NHIỆM VỤ QUẢN TRỊ ĐIỀU HÀNH THEO VTVL (CSGD.LĐQL.01.GS - 59.5 ĐIỂM)",
+          pillarName: "PHẦN II: NHIỆM VỤ CHUYÊN MÔN / QUẢN TRỊ (CSGD.LĐQL.01.GS - 59.5 ĐIỂM)",
           code: "NV.TH&THCS915.HT.04",
           title: "Xây dựng khối đoàn kết nội bộ, tiên phong đổi mới sáng tạo & chuyển đổi số",
           max: 12.5,
@@ -1508,6 +1508,7 @@ const DEFAULT_KPI_ROLES = {};
       updateAuthUI();
       renderApp();
       refreshCloudBadge();
+      syncFromGoogleSheets(false);
     });
 
     
@@ -1879,17 +1880,334 @@ const DEFAULT_KPI_ROLES = {};
       const el = document.getElementById("printCurrentDate");
       if (el) el.textContent = `Thái Nguyên, ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}`;
     }
-    function submitKpiToCloud() { autoSave(); showCustomModal("<strong>Đã lưu & đồng bộ phiếu KPI (Phần I + Phần II 60.0 + Phần III NĐ 233) thành công!</strong>"); }
+    const DEFAULT_KPI_GAS_URL = "https://script.google.com/macros/s/AKfycbwvjmc0oldHEkqTL1gmSWu2yqaj_iWcPvOIfW2o0It8a8giH-33ToPZDlHRjJI5NBbZTw/exec";
+    const RECORDS_STORAGE_KEY = "KPI_915_SUBMITTED_RECORDS_V1";
+
+    function getKpiGasUrl() {
+      return (localStorage.getItem("KPI_915_GAS_URL") || localStorage.getItem("KPI_915_VTVL_GAS_URL") || DEFAULT_KPI_GAS_URL).trim();
+    }
+
+    function refreshCloudBadge() {
+      const url = getKpiGasUrl();
+      const inp = document.getElementById("kpiGasUrlInput");
+      const badgeText = document.getElementById("cloudStatusText");
+      const badge = document.getElementById("cloudStatusBadge");
+      const msg = document.getElementById("kpiGasStatusMsg");
+      if (inp && !inp.value) inp.value = url;
+      if (url && url.startsWith("https://script.google.com/")) {
+        if (badgeText) badgeText.textContent = "Đã gắn link Sheets";
+        if (badge) { badge.style.background = "rgba(21,128,61,0.35)"; badge.style.borderColor = "#86efac"; }
+        if (msg) msg.textContent = "Đang kết nối: " + url;
+      } else if (badgeText) {
+        badgeText.textContent = "Chưa gắn link Sheets";
+      }
+      updateRecordWorkflowUI();
+    }
+
+    function saveKpiGasUrl() {
+      const inp = document.getElementById("kpiGasUrlInput");
+      const url = (inp?.value || "").trim() || DEFAULT_KPI_GAS_URL;
+      localStorage.setItem("KPI_915_GAS_URL", url);
+      localStorage.setItem("KPI_915_VTVL_GAS_URL", url);
+      refreshCloudBadge();
+      showCustomModal("<strong>Đã lưu đường dẫn Google Sheets / Apps Script thành công!</strong>");
+    }
+
+    function getAllStoredRecords() {
+      try { return JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || "[]"); } catch (e) { return []; }
+    }
+    function saveAllStoredRecords(list) {
+      localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getCurrentComputedScoreAndRank() {
+      const p1 = parseFloat(document.getElementById("val-col1")?.textContent) || 0;
+      const p2 = Math.min(59.5, parseFloat(document.getElementById("val-col2")?.textContent) || 0);
+      const p3 = Math.min(10.0, parseFloat(document.getElementById("val-bonus")?.textContent) || 0);
+      const total = Number((p1 + p2 + p3).toFixed(1));
+      const rankText = document.getElementById("badge-rank")?.textContent || (total >= 90 ? "Mức 1 (Xuất sắc)" : total >= 70 ? "Mức 2 (Tốt)" : total >= 50 ? "Mức 3 (Đạt yêu cầu)" : "Mức 4 (Cần cố gắng)");
+      return { p1, p2, p3, total, rankText };
+    }
+
+    function computeColSums() {
+      const cfg = KPI_ROLES[currentRoleKey] || DEFAULT_KPI_ROLES.gv_tieuhoc;
+      let selfSum = 0, leadSum = 0, bghSum = 0, hasLead = false, hasBgh = false;
+      (cfg.items || []).forEach(it => {
+        const sc = currentScores[it.code] || {};
+        selfSum += parseFloat(sc.self) || 0;
+        if (sc.lead !== "" && sc.lead !== undefined && sc.lead !== null) { leadSum += parseFloat(sc.lead) || 0; hasLead = true; }
+        if (sc.bgh !== "" && sc.bgh !== undefined && sc.bgh !== null) { bghSum += parseFloat(sc.bgh) || 0; hasBgh = true; }
+      });
+      PART_III_ITEMS.forEach(p3 => {
+        const sc = currentPart3Scores[p3.code] || {};
+        selfSum += parseFloat(sc.self) || 0;
+        if (sc.lead !== "" && sc.lead !== undefined && sc.lead !== null) { leadSum += parseFloat(sc.lead) || 0; hasLead = true; }
+        if (sc.bgh !== "" && sc.bgh !== undefined && sc.bgh !== null) { bghSum += parseFloat(sc.bgh) || 0; hasBgh = true; }
+      });
+      return { selfTotal: Number(selfSum.toFixed(1)), leadTotal: hasLead ? Number(leadSum.toFixed(1)) : "", bghTotal: hasBgh ? Number(bghSum.toFixed(1)) : "" };
+    }
+
+    function updateRecordWorkflowUI() {
+      const empName = document.getElementById("empName")?.value || "";
+      const period = (document.getElementById("evalPeriod")?.value || "").trim();
+      const found = getAllStoredRecords().find(r => r.empName === empName && r.period === period);
+      const badge = document.getElementById("recordWorkflowBadge");
+      const s1 = document.getElementById("step-ind-1"), s2 = document.getElementById("step-ind-2"), s3 = document.getElementById("step-ind-3");
+      if (!badge) return;
+      if (!found) {
+        badge.textContent = "Chưa nộp kỳ này"; badge.className = "rank-badge rank-c";
+        s1?.classList.add("active"); s1?.classList.remove("done");
+        s2?.classList.remove("active", "done"); s3?.classList.remove("active", "done");
+      } else if (found.stage === "bgh_approved") {
+        badge.textContent = "Đã BGH phê duyệt kỳ này"; badge.className = "rank-badge rank-a";
+        s1?.classList.add("done"); s2?.classList.add("done"); s3?.classList.add("done");
+      } else if (found.stage === "lead_reviewed") {
+        badge.textContent = "Tổ trưởng đã thẩm định kỳ này"; badge.className = "rank-badge rank-b";
+        s1?.classList.add("done"); s2?.classList.add("done"); s3?.classList.add("active");
+      } else {
+        badge.textContent = "Đã gửi kỳ này (Chờ Tổ trưởng)"; badge.className = "rank-badge rank-a";
+        s1?.classList.add("done"); s2?.classList.add("active"); s3?.classList.remove("active", "done");
+      }
+      updateReviewQueueBanner(period);
+    }
+
+    function updateReviewQueueBanner(period) {
+      const banner = document.getElementById("reviewQueueBanner");
+      const sel = document.getElementById("reviewQueueSelect");
+      if (!banner || !sel) return;
+      const list = getAllStoredRecords().filter(r => !period || r.period === period);
+      if ((currentAuthRole === "tt" || currentAuthRole === "bgh") && list.length > 0) {
+        banner.style.display = "block";
+        sel.innerHTML = `<option value="">-- Chọn hồ sơ (${list.length}) --</option>` + list.map((r, i) => `<option value="${i}">${r.empName} • ${r.dept} • ${r.statusLabel}</option>`).join("");
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function loadRecordFromQueue(idxStr) {
+      if (idxStr === "") return;
+      const period = (document.getElementById("evalPeriod")?.value || "").trim();
+      const r = getAllStoredRecords().filter(x => !period || x.period === period)[parseInt(idxStr, 10)];
+      if (!r) return;
+      document.getElementById("empName").value = r.empName;
+      document.getElementById("empDepartment").value = r.dept;
+      document.getElementById("empPosition").value = r.position || "";
+      if (r.roleKey && KPI_ROLES[r.roleKey]) currentRoleKey = r.roleKey;
+      currentScores = JSON.parse(JSON.stringify(r.scores || {}));
+      currentPart3Scores = JSON.parse(JSON.stringify(r.part3Scores || {}));
+      if (document.getElementById("leadCommentInput")) document.getElementById("leadCommentInput").value = r.leadComment || "";
+      if (document.getElementById("bghCommentInput")) document.getElementById("bghCommentInput").value = r.bghComment || "";
+      renderApp();
+      updateRecordWorkflowUI();
+    }
+
+    function submitKpiToCloud() {
+      autoSave();
+      const empName = document.getElementById("empName")?.value || "";
+      const dept = document.getElementById("empDepartment")?.value || "";
+      const period = (document.getElementById("evalPeriod")?.value || "").trim() || "Tháng 11/2026";
+      const position = document.getElementById("empPosition")?.value || "";
+      const sums = computeColSums();
+      const comp = getCurrentComputedScoreAndRank();
+
+      let stage = "submitted_vc", statusLabel = "Đã gửi (Chờ Tổ trưởng)";
+      if (currentAuthRole === "tt") { stage = "lead_reviewed"; statusLabel = "Tổ trưởng đã thẩm định"; }
+      if (currentAuthRole === "bgh") { stage = "bgh_approved"; statusLabel = "BGH đã phê duyệt"; }
+
+      const record = {
+        empName, dept, period, position,
+        roleKey: currentRoleKey,
+        roleName: KPI_ROLES[currentRoleKey]?.vtvlName || position,
+        stage, statusLabel,
+        selfTotal: sums.selfTotal, leadTotal: sums.leadTotal, bghTotal: sums.bghTotal,
+        total: comp.total, rankText: comp.rankText,
+        leadComment: document.getElementById("leadCommentInput")?.value || "",
+        bghComment: document.getElementById("bghCommentInput")?.value || "",
+        scores: JSON.parse(JSON.stringify(currentScores)),
+        part3Scores: JSON.parse(JSON.stringify(currentPart3Scores)),
+        updatedAt: new Date().toISOString()
+      };
+
+      const all = getAllStoredRecords();
+      const idx = all.findIndex(x => x.empName === empName && x.period === period);
+      if (idx >= 0) all[idx] = Object.assign({}, all[idx], record);
+      else all.push(record);
+      saveAllStoredRecords(all);
+
+      const gasUrl = getKpiGasUrl();
+      if (gasUrl && gasUrl.startsWith("https://script.google.com/")) {
+        fetch(gasUrl, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "submit_kpi", record })
+        }).catch(() => {});
+      }
+
+      updateRecordWorkflowUI();
+      renderReportModule();
+      showCustomModal(`<strong>Đã lưu & gửi phiếu KPI thành công!</strong><br>• Viên chức: <strong>${empName}</strong> (${dept})<br>• Kỳ: <strong>${period}</strong> • Trạng thái: <strong>${statusLabel}</strong><br>• Tổng điểm: <strong>${comp.total.toFixed(1)} (${comp.rankText})</strong>`);
+    }
+
     function handleShareButtonAction() { submitKpiToCloud(); }
-    function syncFromGoogleSheets() { return Promise.resolve(); }
+
+    function syncFromGoogleSheets(showNotice) {
+      const gasUrl = getKpiGasUrl();
+      if (!gasUrl) return Promise.resolve();
+      return fetch(gasUrl + "?action=list_kpi", { method: "GET" })
+        .then(r => r.text())
+        .then(txt => {
+          try {
+            const data = JSON.parse(txt);
+            const remoteList = Array.isArray(data) ? data : (data.records || data.data || []);
+            if (Array.isArray(remoteList) && remoteList.length > 0) {
+              const localList = getAllStoredRecords();
+              remoteList.forEach(rem => {
+                if (!rem.empName) return;
+                const idx = localList.findIndex(l => l.empName === rem.empName && l.period === rem.period);
+                if (idx >= 0) localList[idx] = Object.assign({}, localList[idx], rem);
+                else localList.push(rem);
+              });
+              saveAllStoredRecords(localList);
+            }
+          } catch (_) {}
+          updateRecordWorkflowUI();
+          renderReportModule();
+          if (showNotice) showCustomModal("<strong>Đã đồng bộ dữ liệu mới nhất từ Google Sheets!</strong>");
+        })
+        .catch(() => {
+          updateRecordWorkflowUI();
+          renderReportModule();
+          if (showNotice) showCustomModal("<strong>Đã cập nhật dữ liệu từ bộ nhớ đồng bộ cục bộ</strong> (bản gửi vẫn được lưu ở trình duyệt này).");
+        });
+    }
+
+    function switchReportSubTab(tab) {
+      currentReportSubTab = tab;
+      document.getElementById("subtab-submitted").style.display = tab === "submitted" ? "block" : "none";
+      document.getElementById("subtab-missing").style.display = tab === "missing" ? "block" : "none";
+      renderReportModule();
+    }
+
+    function renderReportModule() {
+      const period = (document.getElementById("reportFilterPeriod")?.value || document.getElementById("evalPeriod")?.value || "").trim();
+      const deptFilter = document.getElementById("reportFilterDept")?.value || "ALL";
+      const allRecords = getAllStoredRecords().filter(r => !period || r.period === period);
+      const filtered = deptFilter === "ALL" ? allRecords : allRecords.filter(r => r.dept === deptFilter);
+
+      const staffPool = deptFilter === "ALL" ? STAFF_NAMES : (DEPT_MEMBERS[deptFilter] || []);
+      const submittedNames = new Set(filtered.map(r => r.empName));
+      const missingList = sortVietnameseNames(staffPool.filter(n => !submittedNames.has(n)));
+
+      const totalPool = staffPool.length || 126;
+      const cntSub = filtered.length;
+      const cntMiss = missingList.length;
+
+      let xs = 0, tot = 0, dat = 0, kem = 0;
+      filtered.forEach(r => {
+        const t = Number(r.total) || 0;
+        if (t >= 90 && !(r.rankText || "").includes("Mức 2")) xs++;
+        else if (t >= 70) tot++;
+        else if (t >= 50) dat++;
+        else kem++;
+      });
+
+      if (document.getElementById("stat-progress")) document.getElementById("stat-progress").textContent = `${cntSub} / ${totalPool}`;
+      if (document.getElementById("stat-progress-desc")) document.getElementById("stat-progress-desc").textContent = cntSub ? `Đã nộp ${cntSub} hồ sơ` : "Chưa có nhân sự nộp";
+      if (document.getElementById("stat-xs")) document.getElementById("stat-xs").innerHTML = `${xs} <span>(${cntSub ? Math.round(xs*100/cntSub) : 0}%)</span>`;
+      if (document.getElementById("stat-tot")) document.getElementById("stat-tot").innerHTML = `${tot} <span>(${cntSub ? Math.round(tot*100/cntSub) : 0}%)</span>`;
+      if (document.getElementById("stat-ht")) document.getElementById("stat-ht").innerHTML = `${dat + kem} <span>(${cntSub ? Math.round((dat+kem)*100/cntSub) : 0}%)</span>`;
+      if (document.getElementById("stat-kht-sub")) document.getElementById("stat-kht-sub").textContent = `Đạt yêu cầu: ${dat} | Cần cố gắng: ${kem}`;
+      if (document.getElementById("cntSubmittedTab")) document.getElementById("cntSubmittedTab").textContent = cntSub;
+      if (document.getElementById("cntMissingTab")) document.getElementById("cntMissingTab").textContent = cntMiss;
+      if (document.getElementById("navMissingCountBadge")) document.getElementById("navMissingCountBadge").textContent = Math.max(0, STAFF_NAMES.length - new Set(getAllStoredRecords().filter(r => !period || r.period === period).map(r => r.empName)).size);
+
+      const tbody = document.getElementById("reportTableBody");
+      if (tbody) {
+        tbody.innerHTML = filtered.length ? filtered.map((r, i) => `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td><strong>${r.empName}</strong></td>
+            <td>${r.roleName || r.position || ""}</td>
+            <td>${r.dept}</td>
+            <td style="text-align:center;"><span class="badge-code">${r.statusLabel || "Đã gửi"}</span></td>
+            <td style="text-align:center;font-weight:700;">${r.selfTotal ?? ""}</td>
+            <td style="text-align:center;font-weight:700;color:#ea580c;">${r.leadTotal === "" ? "-" : r.leadTotal}</td>
+            <td style="text-align:center;font-weight:700;color:#047857;">${r.bghTotal === "" ? "-" : r.bghTotal}</td>
+            <td style="text-align:center;"><span class="rank-badge rank-a">${Number(r.total || 0).toFixed(1)} - ${r.rankText || ""}</span></td>
+            <td style="text-align:center;"><button class="btn btn-green-primary" style="padding:4px 9px;font-size:0.75rem;" onclick="openStoredRecordForReview('${encodeURIComponent(r.empName)}','${encodeURIComponent(r.period)}')">Mở chấm</button></td>
+          </tr>
+        `).join("") : `<tr><td colspan="10" style="text-align:center;color:#64748b;padding:18px;">Chưa có hồ sơ nộp trong kỳ/tổ đã chọn.</td></tr>`;
+      }
+
+      const mBody = document.getElementById("missingStaffTableBody");
+      if (mBody) {
+        mBody.innerHTML = missingList.map((name, i) => `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td><strong>${name}</strong></td>
+            <td>${STAFF_DEPT_MAP[name] || ""}</td>
+            <td style="text-align:center;"><span class="rank-badge rank-d">Chưa nhập</span></td>
+            <td style="text-align:center;"><button class="btn btn-orange-outline" style="background:white;color:#9a3412;padding:4px 9px;font-size:0.75rem;" onclick="document.getElementById('empName').value='${name}';handleNameChange('${name}');switchMainModule('eval');">Chuyển phiếu</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function openStoredRecordForReview(encName, encPeriod) {
+      const name = decodeURIComponent(encName), period = decodeURIComponent(encPeriod);
+      const r = getAllStoredRecords().find(x => x.empName === name && x.period === period);
+      if (!r) return;
+      document.getElementById("empName").value = r.empName;
+      document.getElementById("empDepartment").value = r.dept;
+      document.getElementById("empPosition").value = r.position || "";
+      document.getElementById("evalPeriod").value = r.period;
+      if (r.roleKey && KPI_ROLES[r.roleKey]) currentRoleKey = r.roleKey;
+      currentScores = JSON.parse(JSON.stringify(r.scores || {}));
+      currentPart3Scores = JSON.parse(JSON.stringify(r.part3Scores || {}));
+      switchMainModule("eval");
+      renderApp();
+      updateRecordWorkflowUI();
+    }
+
+    function exportReportToCSV() {
+      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
+      const rows = getAllStoredRecords().filter(r => !period || r.period === period);
+      const header = ["STT", "Ho va ten", "Vi tri viec lam", "To chuyen mon", "Ky", "Trang thai", "Tu cham", "To truong", "BGH duyet", "Tong diem", "Xep loai"];
+      const csvLines = [header.join(",")].concat(rows.map((r, i) => [
+        i + 1, `"${r.empName}"`, `"${r.roleName || ""}"`, `"${r.dept}"`, `"${r.period}"`, `"${r.statusLabel || ""}"`,
+        r.selfTotal ?? "", r.leadTotal ?? "", r.bghTotal ?? "", r.total ?? "", `"${r.rankText || ""}"`
+      ].join(",")));
+      const blob = new Blob(["﻿" + csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Bao_cao_KPI_${period.replace(/[^a-zA-Z0-9]/g, "_") || "ky_nay"}.csv`;
+      a.click();
+    }
+
+    function openMinutesModal() {
+      const period = (document.getElementById("reportFilterPeriod")?.value || "Tháng 11/2026").trim();
+      const rows = getAllStoredRecords().filter(r => !period || r.period === period);
+      const html = `<div class="minutes-paper">
+        <div style="text-align:center;font-weight:800;text-transform:uppercase;margin-bottom:10px;">BIÊN BẢN HỌP BÌNH XÉT, THẨM ĐỊNH KPI THEO VTVL<br>KỲ ĐÁNH GIÁ: ${period}</div>
+        <p><strong>Tổng số hồ sơ đã nộp:</strong> ${rows.length} / ${STAFF_NAMES.length}</p>
+        <table><thead><tr><th>STT</th><th>Họ và tên</th><th>Tổ</th><th>Điểm tổng</th><th>Xếp loại</th><th>Trạng thái</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr><td>${i+1}</td><td>${r.empName}</td><td>${r.dept}</td><td>${Number(r.total||0).toFixed(1)}</td><td>${r.rankText||""}</td><td>${r.statusLabel||""}</td></tr>`).join("")}
+        </tbody></table>
+      </div>`;
+      showCustomModal(html);
+    }
+
+    function promptDeleteAllDraftsInPeriod() {
+      const period = (document.getElementById("reportFilterPeriod")?.value || "").trim();
+      const remaining = getAllStoredRecords().filter(r => period && r.period !== period);
+      saveAllStoredRecords(remaining);
+      updateRecordWorkflowUI();
+      renderReportModule();
+      showCustomModal(`<strong>Đã xóa dữ liệu nháp/hồ sơ của kỳ ${period || "hiện tại"}.</strong>`);
+    }
     function renderConfigTable() {}
-    function renderReportModule() {}
-    function saveKpiGasUrl() { document.getElementById("kpiGasStatusMsg").textContent = "Đã lưu đường dẫn Google Apps Script."; }
-    function exportReportToCSV() {}
     function exportMissingStaffToCSV() {}
-    function openMinutesModal() {}
-    function promptDeleteAllDraftsInPeriod() {}
-    function switchReportSubTab(t) { currentReportSubTab = t; }
   </script>
 </body>
 </html>
