@@ -3,12 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v18";
+      var APP_VERSION = "2026.12.28.v19";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
-        var url = new URL(window.location.href);
-        try (e) {}
+        if (savedVer !== APP_VERSION) {
+          localStorage.removeItem("KPI_915_DRAFT_V19");
+          localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
+        }
+      } catch (e) {}
     })();
   </script>
   <meta charset="UTF-8" />
@@ -1827,7 +1830,7 @@ const DEFAULT_KPI_ROLES = {};
     }
 
     function autoSave() {
-      localStorage.setItem("KPI_915_DRAFT_V18", JSON.stringify({
+      localStorage.setItem("KPI_915_DRAFT_V19", JSON.stringify({
         roleKey: currentRoleKey,
         scores: currentScores,
         part3Scores: currentPart3Scores,
@@ -1839,7 +1842,7 @@ const DEFAULT_KPI_ROLES = {};
 
     function loadSavedData() {
       try {
-        const raw = localStorage.getItem("KPI_915_DRAFT_V18");
+        const raw = localStorage.getItem("KPI_915_DRAFT_V19");
         if (!raw) return;
         const d = JSON.parse(raw);
         if (d.roleKey && KPI_ROLES[d.roleKey]) currentRoleKey = d.roleKey;
