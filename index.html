@@ -2470,13 +2470,98 @@ const DEFAULT_KPI_ROLES = {};
       renderReportModule();
     }
 
-    function renderReportModule() {
-      const period = (document.getElementById("reportFilterPeriod")?.value || document.getElementById("evalPeriod")?.value || "").trim();
-      const deptFilter = document.getElementById("reportFilterDept")?.value || "ALL";
-      const allRecords = getAllStoredRecords().filter(r => !period || r.period === period);
-      const filtered = deptFilter === "ALL" ? allRecords : allRecords.filter(r => r.dept === deptFilter);
+    function syncReportDeptFilterByScope() {
+      const sel = document.getElementById("reportFilterDept");
+      if (!sel) return;
+      const actor = normalizeNameKey(document.getElementById("headerCurrentUserDisplay")?.textContent || "");
+      const allOpts = [
+        "ALL",
+        "Tổ 1, 2, 3",
+        "Tổ 4, 5",
+        "Tổ KHXH",
+        "Tổ KHTN",
+        "Tổ Ngoại ngữ - GDTC - NT",
+        "Tổ Văn phòng",
+        "Ban Giám hiệu"
+      ];
+      const labels = {
+        "ALL": "Tất cả các Tổ (Toàn trường)",
+        "Tổ 1, 2, 3": "Tổ 1, 2, 3",
+        "Tổ 4, 5": "Tổ 4, 5",
+        "Tổ KHXH": "Tổ KHXH",
+        "Tổ KHTN": "Tổ KHTN",
+        "Tổ Ngoại ngữ - GDTC - NT": "Tổ Ngoại ngữ - GDTC - NT",
+        "Tổ Văn phòng": "Tổ Văn phòng",
+        "Ban Giám hiệu": "Ban Giám hiệu"
+      };
 
-      const staffPool = deptFilter === "ALL" ? STAFF_NAMES : (DEPT_MEMBERS[deptFilter] || []);
+      if (currentAuthRole === "tt") {
+        const leadDept = getLeadDeptForUser(actor);
+        const opts = leadDept ? [leadDept] : [];
+        sel.innerHTML = opts.map(v => `<option value="${v}" selected>${labels[v] || v}</option>`).join("");
+        sel.disabled = true;
+        return;
+      }
+
+      if (currentAuthRole === "bgh" && isPrincipalUser(actor)) {
+        sel.innerHTML = `<option value="Ban Giám hiệu" selected>Ban Giám hiệu (3 Phó Hiệu trưởng)</option>`;
+        sel.disabled = true;
+        return;
+      }
+
+      if (currentAuthRole === "bgh" && isVicePrincipalUser(actor)) {
+        const scopeCampus = BGH_CAMPUS_SCOPE[actor] || "";
+        const allowedDepts = allOpts.filter(d => {
+          if (d === "ALL" || d === "Ban Giám hiệu") return false;
+          const members = DEPT_MEMBERS[d] || [];
+          return members.some(n => !(BGH_NAMES || []).includes(n) && getStaffCampusStrict(n) === scopeCampus);
+        });
+        const prev = sel.value;
+        sel.innerHTML = (allowedDepts.length ? allowedDepts : ["ALL"]).map(v => `<option value="${v}">${labels[v] || v}</option>`).join("");
+        if (prev && allowedDepts.includes(prev)) sel.value = prev;
+        sel.disabled = allowedDepts.length <= 1;
+        return;
+      }
+
+      sel.disabled = false;
+    }
+
+    function renderReportModule() {
+      syncReportDeptFilterByScope();
+      const period = (document.getElementById("reportFilterPeriod")?.value || document.getElementById("evalPeriod")?.value || "").trim();
+      const deptSel = document.getElementById("reportFilterDept");
+      let deptFilter = deptSel?.value || "ALL";
+      const actor = normalizeNameKey(document.getElementById("headerCurrentUserDisplay")?.textContent || "");
+
+      if (currentAuthRole === "tt") {
+        const leadDept = getLeadDeptForUser(actor);
+        if (leadDept) deptFilter = leadDept;
+      } else if (currentAuthRole === "bgh" && isPrincipalUser(actor)) {
+        deptFilter = "Ban Giám hiệu";
+      }
+
+      const scopedRecords = getAllStoredRecords().filter(r => {
+        if (period && r.period !== period) return false;
+        if (currentAuthRole === "tt" || currentAuthRole === "bgh") {
+          return canCurrentReviewerAccessRecord(r);
+        }
+        return true;
+      });
+      const filtered = deptFilter === "ALL" ? scopedRecords : scopedRecords.filter(r => getMemberDeptStrict(r.empName, r.dept) === deptFilter);
+
+      let staffPool = [];
+      if (currentAuthRole === "tt") {
+        const leadDept = getLeadDeptForUser(actor);
+        staffPool = leadDept ? (DEPT_MEMBERS[leadDept] || []).filter(n => !(BGH_NAMES || []).includes(n)) : [];
+      } else if (currentAuthRole === "bgh" && isPrincipalUser(actor)) {
+        staffPool = PHT_NAMES.slice();
+      } else if (currentAuthRole === "bgh" && isVicePrincipalUser(actor)) {
+        const scopeCampus = BGH_CAMPUS_SCOPE[actor] || "";
+        const basePool = deptFilter === "ALL" ? STAFF_NAMES : (DEPT_MEMBERS[deptFilter] || []);
+        staffPool = basePool.filter(n => !(BGH_NAMES || []).includes(n) && getStaffCampusStrict(n) === scopeCampus);
+      } else {
+        staffPool = deptFilter === "ALL" ? STAFF_NAMES : (DEPT_MEMBERS[deptFilter] || []);
+      }
       const submittedNames = new Set(filtered.map(r => r.empName));
       const missingList = sortVietnameseNames(staffPool.filter(n => !submittedNames.has(n)));
 
@@ -2501,7 +2586,11 @@ const DEFAULT_KPI_ROLES = {};
       if (document.getElementById("stat-kht-sub")) document.getElementById("stat-kht-sub").textContent = `Đạt yêu cầu: ${dat} | Cần cố gắng: ${kem}`;
       if (document.getElementById("cntSubmittedTab")) document.getElementById("cntSubmittedTab").textContent = cntSub;
       if (document.getElementById("cntMissingTab")) document.getElementById("cntMissingTab").textContent = cntMiss;
-      if (document.getElementById("navMissingCountBadge")) document.getElementById("navMissingCountBadge").textContent = Math.max(0, STAFF_NAMES.length - new Set(getAllStoredRecords().filter(r => !period || r.period === period).map(r => r.empName)).size);
+      if (document.getElementById("navMissingCountBadge")) {
+        const baseStaff = (currentAuthRole === "tt" || currentAuthRole === "bgh") ? getAllowedStaffForCurrentUser() : STAFF_NAMES;
+        const subSet = new Set(scopedRecords.map(r => r.empName));
+        document.getElementById("navMissingCountBadge").textContent = Math.max(0, baseStaff.length - baseStaff.filter(n => subSet.has(n)).length);
+      }
 
       const tbody = document.getElementById("reportTableBody");
       if (tbody) {
