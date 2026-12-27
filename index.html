@@ -1666,8 +1666,41 @@ const DEFAULT_KPI_ROLES = {};
       if (mod === "report") renderReportModule();
     }
 
+    function resetScoresForStaffSwitch(name) {
+      const period = (document.getElementById("evalPeriod")?.value || "").trim();
+      const stored = getAllStoredRecords().find(r => r.empName === name && (!period || r.period === period));
+      Object.keys(ATTACHED_FILES_STORE).forEach(k => delete ATTACHED_FILES_STORE[k]);
+
+      if (stored) {
+        if (stored.roleKey && KPI_ROLES[stored.roleKey]) currentRoleKey = stored.roleKey;
+        currentScores = JSON.parse(JSON.stringify(stored.scores || {}));
+        currentPart3Scores = JSON.parse(JSON.stringify(stored.part3Scores || {}));
+        Object.keys(currentScores).forEach(k => {
+          if (Array.isArray(currentScores[k].fileObjs)) ATTACHED_FILES_STORE["p12::" + k] = currentScores[k].fileObjs.slice();
+        });
+        Object.keys(currentPart3Scores).forEach(k => {
+          if (Array.isArray(currentPart3Scores[k].fileObjs)) ATTACHED_FILES_STORE["p3::" + k] = currentPart3Scores[k].fileObjs.slice();
+        });
+        if (document.getElementById("leadCommentInput")) document.getElementById("leadCommentInput").value = stored.leadComment || "";
+        if (document.getElementById("bghCommentInput")) document.getElementById("bghCommentInput").value = stored.bghComment || "";
+      } else {
+        // Blank slate so another person's lead/BGH/Part III scores NEVER leak
+        currentScores = {};
+        currentPart3Scores = {};
+        if (document.getElementById("leadCommentInput")) document.getElementById("leadCommentInput").value = "";
+        if (document.getElementById("bghCommentInput")) document.getElementById("bghCommentInput").value = "";
+      }
+      initDefaultScores();
+    }
+
     function handleNameChange(name) {
       document.getElementById("sigSelfName").textContent = name;
+      const dept = getMemberDeptStrict(name, document.getElementById("empDepartment")?.value);
+      const deptSel = document.getElementById("empDepartment");
+      if (deptSel && dept && deptSel.value !== dept) deptSel.value = dept;
+      if (document.getElementById("leadApproverName")) {
+        document.getElementById("leadApproverName").value = DEPT_LEADERS[dept] || "";
+      }
       const isPht = isVicePrincipalUser(name);
       const sigLead = document.getElementById("sigColLead");
       const leadPanel = document.getElementById("leadCommentPanel");
@@ -1684,6 +1717,11 @@ const DEFAULT_KPI_ROLES = {};
         const campus = STAFF_CAMPUS_MAP[name] || "Trường chính";
         const approver = Object.entries(BGH_CAMPUS_SCOPE).find(([_, c]) => c === campus)?.[0] || "Bùi Thị Nhíp";
         document.getElementById("sigBghApproverName").textContent = approver;
+      }
+      if (typeof renderApp === "function") {
+        resetScoresForStaffSwitch(name);
+        renderApp();
+        updateRecordWorkflowUI();
       }
     }
 
@@ -1712,6 +1750,10 @@ const DEFAULT_KPI_ROLES = {};
       PART_III_ITEMS.forEach(p3 => {
         if (!currentPart3Scores[p3.code]) currentPart3Scores[p3.code] = { self: 0, lead: "", bgh: "", link: "", files: [] };
       });
+      Object.keys(currentScores).forEach(k => {
+        if (currentScores[k].lead === undefined) currentScores[k].lead = "";
+        if (currentScores[k].bgh === undefined) currentScores[k].bgh = "";
+      });
     }
 
     function isColEditable(colIndex) {
@@ -1723,7 +1765,7 @@ const DEFAULT_KPI_ROLES = {};
         if (currentAuthRole !== "tt") return false;
         if (BGH_NAMES.includes(targetName) || targetDept === "Ban Giám hiệu") return false;
         const leadDept = getLeadDeptForUser(actor);
-        const memberDept = (STAFF_DEPT_MAP[targetName] || targetDept || "").trim();
+        const memberDept = getMemberDeptStrict(targetName, targetDept);
         return !!leadDept && memberDept === leadDept;
       }
       if (colIndex === 3) {
@@ -2139,22 +2181,29 @@ const DEFAULT_KPI_ROLES = {};
       return hit ? hit[0] : "";
     }
 
+    function getMemberDeptStrict(empName, fallbackDept) {
+      const n = (empName || "").trim();
+      for (const [dept, members] of Object.entries(DEPT_MEMBERS || {})) {
+        if (Array.isArray(members) && members.includes(n)) return dept;
+      }
+      return (STAFF_DEPT_MAP[n] || fallbackDept || "").trim();
+    }
+
     function canCurrentReviewerAccessRecord(record) {
       if (!record) return false;
       const actor = (document.getElementById("headerCurrentUserDisplay")?.textContent || "").trim();
       const targetName = (record.empName || "").trim();
-      const targetDept = (record.dept || STAFF_DEPT_MAP[targetName] || "").trim();
+      const targetDept = getMemberDeptStrict(targetName, record.dept);
       const targetCampus = getStaffCampus(targetName);
 
       if (currentAuthRole === "tk") return true;
 
       if (currentAuthRole === "tt") {
-        // Tổ trưởng chỉ nhận đúng phiếu của tổ viên tổ mình, KHÔNG nhận phiếu của BGH/PHT
+        // Tổ trưởng chỉ nhận đúng phiếu của tổ viên tổ mình, KHÔNG nhận phiếu của BGH/PHT hoặc tổ khác
         if (BGH_NAMES.includes(targetName) || targetDept === "Ban Giám hiệu") return false;
         const leadDept = getLeadDeptForUser(actor);
         if (!leadDept) return false;
-        const memberDept = (STAFF_DEPT_MAP[targetName] || targetDept || "").trim();
-        return memberDept === leadDept;
+        return targetDept === leadDept;
       }
 
       if (currentAuthRole === "bgh") {
